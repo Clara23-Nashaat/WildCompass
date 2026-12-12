@@ -124,7 +124,6 @@
   background-color: #FFFFFF;
 }
 
-/* تنسيق حقل التاريخ */
 .am-input-box--date {
   cursor: pointer;
   padding-right: 48px;
@@ -163,7 +162,6 @@
   pointer-events: none;
 }
 
-/* الأيقونات */
 .am-left-icon {
   flex-shrink: 0;
   object-fit: contain;
@@ -201,7 +199,6 @@
   right: 8px;
 }
 
-/* Has Neckerchief */
 .am-checkbox-row {
   display: inline-flex;
   align-items: center;
@@ -249,7 +246,6 @@
   color: rgba(0, 0, 0, 0.8);
 }
 
-/* NOTES & CONTACT INFORMATION spacing */
 .am-section--notes {
   margin-top: 43px;
 }
@@ -258,7 +254,6 @@
   margin-top: 34px;
 }
 
-/* زر الإضافة ورسالة التأكيد */
 .am-submit-area {
   margin-top: 51px;
   display: flex;
@@ -320,7 +315,6 @@
   border: 1px solid #F04438;
 }
 
-/* شاشات التابلت واللابتوب المتوسط */
 @media (max-width: 1180px) {
   .am-columns {
     display: flex;
@@ -357,7 +351,6 @@
   }
 }
 
-/* شاشات الموبايل */
 @media (max-width: 640px) {
   .add-member-page {
     padding: 18px 16px 36px;
