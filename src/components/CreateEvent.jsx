@@ -91,7 +91,6 @@ function CreateEvent({ onEventCreated }) {
         <h1 className="create-event-title">Create Event</h1>
 
         <form className="create-event-form" onSubmit={handleSubmit}>
-          {/* العمود الشمال */}
           <div className="create-event-col-left">
             <div className="ce-field">
               <label htmlFor="eventName" className="ce-label">
@@ -192,7 +191,6 @@ function CreateEvent({ onEventCreated }) {
             </div>
           </div>
 
-          {/* العمود اليمين */}
           <div className="create-event-col-right">
             <div className="ce-field">
               <label htmlFor="troop" className="ce-label">
