@@ -165,7 +165,6 @@
   color: #000000;
 }
 
-/* تنسيق الموبايل */
 @media (max-width: 640px) {
   .hero-section {
     padding: 8px 16px 0;
