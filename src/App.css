@@ -20,7 +20,6 @@
   flex-direction: column;
   align-items: center;
 }
-/* تنسيقات عامة للموبايل (تشتغل على كل الصفحات معاً) */
 @media (max-width: 640px) {
   html,
   body,
