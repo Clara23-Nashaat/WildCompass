@@ -1,0 +1,521 @@
+.attendance-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  padding: 36px 39px 64px;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+.attendance-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.aa-title {
+  margin: 0 0 28px 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 60px;
+  line-height: 100%;
+  color: #000000;
+}
+
+.aa-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 43px;
+  margin-bottom: 28px;
+}
+
+/* زر Excel */
+.aa-excel-btn {
+  width: 174px;
+  height: 61px;
+  background-color: #FFFFFF;
+  border: 1px solid #000000;
+  border-radius: 10px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.aa-excel-btn:hover {
+  background-color: #F7F7F7;
+}
+
+.aa-excel-btn:active {
+  transform: scale(0.99);
+}
+
+.aa-excel-icon {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.aa-excel-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 100%;
+  color: #000000;
+}
+
+/* زر QR Scanner */
+.aa-qr-btn {
+  width: 236px;
+  height: 61px;
+  background-color: rgba(134, 230, 125, 0.6);
+  border: 1px solid #FFFFFF;
+  border-radius: 10px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.aa-qr-btn:hover {
+  background-color: rgba(134, 230, 125, 0.78);
+}
+
+.aa-qr-btn:active {
+  transform: scale(0.99);
+}
+
+.aa-qr-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.aa-qr-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 100%;
+  color: #000000;
+  white-space: nowrap;
+}
+
+/* حاوية الفلاتر */
+.aa-filters-card {
+  width: 1135px;
+  max-width: 100%;
+  min-height: 135px;
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0px 4px 16px 4px rgba(0, 0, 0, 0.25);
+  padding: 20px 21px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 42px;
+}
+
+.aa-filter-box {
+  position: relative;
+  height: 70px;
+  background-color: #FFFFFF;
+  border: 1px solid #000000;
+  border-radius: 10px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 46px 0 14px;
+}
+
+.aa-filter-box--event {
+  width: 423px;
+  height: 75px;
+  flex: 1.5;
+  min-width: 240px;
+}
+
+.aa-filter-box--filter {
+  width: 243px;
+  flex: 0.9;
+  min-width: 185px;
+}
+
+.aa-filter-box--person {
+  width: 284px;
+  flex: 1.05;
+  min-width: 210px;
+}
+
+.aa-filter-icon {
+  flex-shrink: 0;
+  object-fit: contain;
+  margin-right: 10px;
+}
+
+.aa-filter-icon--event {
+  width: 51px;
+  height: 51px;
+}
+
+.aa-filter-icon--filter {
+  width: 54px;
+  height: 29px;
+}
+
+.aa-filter-icon--person {
+  width: 40px;
+  height: 40px;
+}
+
+.aa-select {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 100%;
+  color: #000000;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.aa-select.is-placeholder {
+  color: #CCCCCC;
+}
+
+.aa-select option {
+  color: #000000;
+  background-color: #FFFFFF;
+}
+
+.aa-chevron-icon {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45px;
+  height: 45px;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.aa-notice {
+  margin: -22px 0 26px 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: #E7F7EC;
+  border: 1px solid #3A9E53;
+  color: #1F6E35;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  max-width: 1135px;
+  box-sizing: border-box;
+}
+
+/* شبكة كروت الإحصائيات 3x2 */
+.aa-stats-grid {
+  width: 1135px;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 360px);
+  justify-content: space-between;
+  row-gap: 34px;
+  column-gap: 20px;
+}
+
+.aa-stat-card {
+  width: 360px;
+  max-width: 100%;
+  height: 232px;
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0px 4px 16px 4px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.aa-stat-icon {
+  object-fit: contain;
+}
+
+.aa-stat-icon--present {
+  width: 52px;
+  height: 52px;
+}
+
+.aa-stat-icon--late {
+  width: 52px;
+  height: 52px;
+}
+
+.aa-stat-icon--too-late {
+  width: 50px;
+  height: 50px;
+}
+
+.aa-stat-icon--absent {
+  width: 62px;
+  height: 62px;
+}
+
+.aa-stat-icon--excused {
+  width: 50px;
+  height: 50px;
+}
+
+.aa-stat-icon--rate {
+  width: 52px;
+  height: 52px;
+}
+
+.aa-stat-value {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 50px;
+  line-height: 100%;
+  color: #000000;
+}
+
+.aa-stat-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 100%;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+/* نافذة QR Scanner */
+.aa-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.aa-modal-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+}
+
+.aa-modal-title {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.aa-modal-desc {
+  margin: 0 0 16px 0;
+  font-size: 15px;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.aa-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.aa-modal-input {
+  height: 48px;
+  border: 1px solid #000000;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 16px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+}
+
+.aa-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.aa-modal-cancel,
+.aa-modal-confirm {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.aa-modal-cancel {
+  background-color: #FFFFFF;
+  border: 1px solid #000000;
+  color: #000000;
+}
+
+.aa-modal-confirm {
+  background-color: #3A9E53;
+  border: none;
+  color: #FFFFFF;
+}
+
+/* الشاشات المتوسطة */
+@media (max-width: 1240px) {
+  .aa-stats-grid {
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+    justify-content: stretch;
+  }
+
+  .aa-stat-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 960px) {
+  .aa-filters-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .aa-filter-box--event,
+  .aa-filter-box--filter,
+  .aa-filter-box--person {
+    width: 100%;
+    height: 62px;
+    flex: none;
+    min-width: 0;
+  }
+}
+
+/* شاشات الموبايل */
+@media (max-width: 640px) {
+  .attendance-page {
+    padding: 20px 16px 40px;
+  }
+
+  .aa-title {
+    font-size: 34px;
+    margin-bottom: 20px;
+  }
+
+  .aa-actions-row {
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .aa-excel-btn {
+    width: auto;
+    height: 48px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .aa-excel-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .aa-excel-text {
+    font-size: 16px;
+  }
+
+  .aa-qr-btn {
+    width: auto;
+    height: 48px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .aa-qr-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .aa-qr-text {
+    font-size: 16px;
+  }
+
+  .aa-filters-card {
+    padding: 14px;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .aa-filter-box--event,
+  .aa-filter-box--filter,
+  .aa-filter-box--person {
+    height: 52px;
+    padding: 0 38px 0 10px;
+    border-radius: 8px;
+  }
+
+  .aa-filter-icon--event {
+    width: 28px;
+    height: 28px;
+  }
+
+  .aa-filter-icon--filter {
+    width: 30px;
+    height: 18px;
+  }
+
+  .aa-filter-icon--person {
+    width: 24px;
+    height: 24px;
+  }
+
+  .aa-select {
+    font-size: 16px;
+  }
+
+  .aa-chevron-icon {
+    width: 28px;
+    height: 28px;
+    right: 6px;
+  }
+
+  .aa-stats-grid {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+
+  .aa-stat-card {
+    height: 165px;
+    gap: 8px;
+  }
+
+  .aa-stat-value {
+    font-size: 36px;
+  }
+
+  .aa-stat-label {
+    font-size: 22px;
+  }
+}
