@@ -30,7 +30,6 @@
   margin-bottom: 28px;
 }
 
-/* زر Excel */
 .aa-excel-btn {
   width: 174px;
   height: 61px;
@@ -69,7 +68,6 @@
   color: #000000;
 }
 
-/* زر QR Scanner */
 .aa-qr-btn {
   width: 236px;
   height: 61px;
@@ -109,7 +107,6 @@
   white-space: nowrap;
 }
 
-/* حاوية الفلاتر */
 .aa-filters-card {
   width: 1135px;
   max-width: 100%;
@@ -230,7 +227,6 @@
   box-sizing: border-box;
 }
 
-/* شبكة كروت الإحصائيات 3x2 */
 .aa-stats-grid {
   width: 1135px;
   max-width: 100%;
@@ -306,7 +302,6 @@
   color: rgba(0, 0, 0, 0.8);
 }
 
-/* نافذة QR Scanner */
 .aa-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -386,7 +381,6 @@
   color: #FFFFFF;
 }
 
-/* الشاشات المتوسطة */
 @media (max-width: 1240px) {
   .aa-stats-grid {
     grid-template-columns: repeat(2, minmax(260px, 1fr));
@@ -414,7 +408,6 @@
   }
 }
 
-/* شاشات الموبايل */
 @media (max-width: 640px) {
   .attendance-page {
     padding: 20px 16px 40px;
