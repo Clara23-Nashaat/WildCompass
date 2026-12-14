@@ -1,3 +1,23 @@
+ marina1
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  color: #000000;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.dashboard-content {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  box-sizing: border-box;
+
 * {
   box-sizing: border-box;
 }
@@ -1176,8 +1196,57 @@ body {
   color: #ffffff;
   font-size: 11px;
   font-weight: 800;
+ main
   display: flex;
+  flex-direction: column;
   align-items: center;
+ marina1
+}
+@media (max-width: 640px) {
+  html,
+  body,
+  #root,
+  .app-container {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  section,
+  main,
+  .dashboard-content {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  [class*='grid'],
+  [class*='cards-row'],
+  [class*='stats-row'] {
+    grid-template-columns: 1fr !important;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  h1 {
+    font-size: clamp(28px, 8vw, 40px) !important;
+    line-height: 1.15 !important;
+  }
+
+  h2 {
+    font-size: clamp(22px, 6.5vw, 30px) !important;
+    line-height: 1.2 !important;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+    box-sizing: border-box;
+
   justify-content: center;
 }
 
@@ -1338,7 +1407,6 @@ body {
 .wcf-kit-checkout-btn:hover {
   background: #237032;
 }
-
 .app-container.dark-mode .wcf-bag-title,
 .app-container.dark-mode .wcf-bag-card-title,
 .app-container.dark-mode .wcf-kit-summary-title,
@@ -1347,7 +1415,6 @@ body {
 .app-container.dark-mode .wcf-kit-total-line {
   color: #f3f4f6;
 }
-
 .app-container.dark-mode .wcf-bag-card,
 .app-container.dark-mode .wcf-kit-summary-card {
   background: #18221c;
@@ -1367,6 +1434,7 @@ body {
 @media (max-width: 560px) {
   .wcf-bag-grid {
     grid-template-columns: 1fr;
+ main
   }
 }
 @media (max-width: 860px) {
