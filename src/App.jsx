@@ -1,4 +1,10 @@
+ academy-screens
+import SafeFireGuide from './academy/SafeFireGuide';
+import FireBuilder from './academy/FireBuilder';
+import AcademyHome from './academy/academyHome';
+
  marina1
+ main
 import { useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
@@ -14,6 +20,64 @@ import AlexAttendance from './components/AlexAttendance';
 import './App.css';
 
 function App() {
+ academy-screens
+  const [screen, setScreen] = useState('academy');
+  const [email, setEmail] = useState('');
+  const [registeredUser, setRegisteredUser] = useState(null);
+  const [selectedFire, setSelectedFire] = useState(null);
+  if (screen === 'academy') {
+    return (
+      <AcademyHome
+        onSelectPath={(pathId) => {
+          if (pathId === 'fire-builder') {
+            setScreen('fire-builder');
+          } else {
+            alert(`Selected path: ${pathId}`);
+          }
+        }}
+        onNavigate={(target) => {
+          if (target === 'login') setScreen('login');
+        }}
+      />
+    );
+  }
+  if (screen === 'fire-builder') {
+    return (
+      <FireBuilder
+        onBackToAcademy={() => setScreen('academy')}
+        onSelectFire={(fireItem) => {
+          setSelectedFire(fireItem);
+          setScreen('safe-fire');
+        }}
+        onNavigate={(target) => {
+          if (target === 'academy') setScreen('academy');
+          if (target === 'login') setScreen('login');
+        }}
+      />
+    );
+  }
+  if (screen === 'safe-fire') {
+    return (
+      <SafeFireGuide
+        selectedFire={selectedFire}
+        onBackToFireBuilder={() => setScreen('fire-builder')}
+        onBackToAcademy={() => setScreen('academy')}
+        onNavigate={(target) => {
+          if (target === 'login') setScreen('login');
+        }}
+      />
+    );
+  }
+  if (screen === 'signup') {
+    return (
+      <SignUpScreen
+        onSwitchToLogin={() => setScreen('login')}
+        onAccountCreated={(userData) => {
+          setRegisteredUser(userData);
+          setEmail(userData.email);
+          setScreen('login');
+        }}
+
   const [activePage, setActivePage] = useState('home');
   const [previousPage, setPreviousPage] = useState('management');
 
@@ -52,6 +116,7 @@ function App() {
         onOpenProfile={() => setActivePage('profile')}
         onOpenManagement={() => setActivePage('management')}
         onGoHome={() => setActivePage('home')}
+ main
       />
 
       {activePage === 'notifications' ? (
@@ -86,7 +151,6 @@ function App() {
             <GearReadiness />
           </main>
         </>
-
 import { useState, useRef } from "react";
 import "./App.css";
 import Navbar from "./components/Navbar";
@@ -94,7 +158,6 @@ import Products from "./components/Products";
 import CartDrawer from "./components/CartDrawer";
 import BudgetPlanner from "./components/BudgetPlanner";
 import TripBagResult from "./components/TripBagResult";
-
 const initialProducts = [
   {
     id: 1,
