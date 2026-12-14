@@ -1,5 +1,4 @@
 import './SafeFireGuide.css';
-
 function SafeFireGuide({ onBackToFireBuilder, onBackToAcademy, onNavigate }) {
   const steps = [
     {
@@ -23,7 +22,6 @@ function SafeFireGuide({ onBackToFireBuilder, onBackToAcademy, onNavigate }) {
       image: '/light the fire.svg',
     },
   ];
-
   const tips = [
     {
       number: 1,
@@ -38,7 +36,6 @@ function SafeFireGuide({ onBackToFireBuilder, onBackToAcademy, onNavigate }) {
       text: 'Build a small teepee structure with kindling in the center for airflow.',
     },
   ];
-
   return (
     <div className="sfg-wrapper">
       <header className="sfg-navbar">
@@ -78,7 +75,6 @@ function SafeFireGuide({ onBackToFireBuilder, onBackToAcademy, onNavigate }) {
             </svg>
             <span className="sfg-logo-text">WildCompass</span>
           </div>
-
           <div className="sfg-nav-actions">
             <button
               type="button"
@@ -102,7 +98,6 @@ function SafeFireGuide({ onBackToFireBuilder, onBackToAcademy, onNavigate }) {
           </div>
         </div>
       </header>
-
       <main className="sfg-main">
         {onBackToFireBuilder && (
           <div className="sfg-top-bar">
@@ -115,9 +110,7 @@ function SafeFireGuide({ onBackToFireBuilder, onBackToAcademy, onNavigate }) {
             </button>
           </div>
         )}
-
         <h1 className="sfg-title">How to Build Safe Fire</h1>
-
         <div className="sfg-banner-box">
           <img
             src="/fire pic.png"
@@ -125,7 +118,6 @@ function SafeFireGuide({ onBackToFireBuilder, onBackToAcademy, onNavigate }) {
             className="sfg-banner-img"
           />
         </div>
-
         <div className="sfg-steps-grid">
           {steps.map((step) => (
             <button
@@ -140,7 +132,6 @@ function SafeFireGuide({ onBackToFireBuilder, onBackToAcademy, onNavigate }) {
             </button>
           ))}
         </div>
-
         <div className="sfg-tips-list">
           {tips.map((tip) => (
             <div key={tip.number} className="sfg-tip-row">
@@ -153,5 +144,4 @@ function SafeFireGuide({ onBackToFireBuilder, onBackToAcademy, onNavigate }) {
     </div>
   );
 }
-
 export default SafeFireGuide;

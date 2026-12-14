@@ -1,5 +1,4 @@
 import './FireBuilder.css';
-
 function FireBuilder({ onSelectFire, onBackToAcademy, onNavigate }) {
   const campfireTypes = [
     {
@@ -48,7 +47,6 @@ function FireBuilder({ onSelectFire, onBackToAcademy, onNavigate }) {
       image: '/Rectangle 9.svg',
     },
   ];
-
   return (
     <div className="fb-wrapper">
       <header className="fb-navbar">
@@ -88,7 +86,6 @@ function FireBuilder({ onSelectFire, onBackToAcademy, onNavigate }) {
             </svg>
             <span className="fb-logo-text">WildCompass</span>
           </div>
-
           <nav className="fb-nav-links">
             <button type="button" onClick={() => onNavigate && onNavigate('home')}>
               Home
@@ -109,7 +106,6 @@ function FireBuilder({ onSelectFire, onBackToAcademy, onNavigate }) {
               The Compass Academy
             </button>
           </nav>
-
           <div className="fb-nav-actions">
             <button
               type="button"
@@ -140,11 +136,9 @@ function FireBuilder({ onSelectFire, onBackToAcademy, onNavigate }) {
           </div>
         </div>
       </header>
-
       <main className="fb-main">
         <h1 className="fb-title">Fire Builder</h1>
         <h2 className="fb-subtitle">Types Of Campfires</h2>
-
         <div className="fb-grid">
           {campfireTypes.map((item) => (
             <button
@@ -170,5 +164,4 @@ function FireBuilder({ onSelectFire, onBackToAcademy, onNavigate }) {
     </div>
   );
 }
-
 export default FireBuilder;

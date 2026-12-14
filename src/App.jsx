@@ -1,18 +1,16 @@
 import SafeFireGuide from './academy/SafeFireGuide';
 import FireBuilder from './academy/FireBuilder';
-import AcademyHome from './academy/AcademyHome';
+import AcademyHome from './academy/academyHome';
 import { useState } from 'react';
 import SignUpScreen from './signupscreen';
 import Loginscreen from './LoginScreen';
 import ForgotPassword from './forgotpassword';
 import VerifyEmail from './VerifyEmail';
-
 function App() {
   const [screen, setScreen] = useState('academy');
   const [email, setEmail] = useState('');
   const [registeredUser, setRegisteredUser] = useState(null);
   const [selectedFire, setSelectedFire] = useState(null);
-
   if (screen === 'academy') {
     return (
       <AcademyHome
@@ -29,7 +27,6 @@ function App() {
       />
     );
   }
-
   if (screen === 'fire-builder') {
     return (
       <FireBuilder
@@ -45,7 +42,6 @@ function App() {
       />
     );
   }
-
   if (screen === 'safe-fire') {
     return (
       <SafeFireGuide
@@ -58,7 +54,6 @@ function App() {
       />
     );
   }
-
   if (screen === 'signup') {
     return (
       <SignUpScreen
@@ -71,7 +66,6 @@ function App() {
       />
     );
   }
-
   if (screen === 'forgot') {
     return (
       <ForgotPassword
@@ -83,7 +77,6 @@ function App() {
       />
     );
   }
-
   if (screen === 'verify') {
     return (
       <VerifyEmail
@@ -92,7 +85,6 @@ function App() {
       />
     );
   }
-
   return (
     <Loginscreen
       initialEmail={registeredUser?.email || ''}
@@ -101,5 +93,4 @@ function App() {
     />
   );
 }
-
 export default App;

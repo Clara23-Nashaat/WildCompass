@@ -4,8 +4,6 @@
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: #111827;
 }
-
-/* Navbar */
 .academy-navbar {
   background-color: #ffffff;
   border-bottom: 1px solid #f1f5f9;
@@ -13,7 +11,6 @@
   top: 0;
   z-index: 20;
 }
-
 .academy-nav-container {
   max-width: 1180px;
   margin: 0 auto;
@@ -23,32 +20,27 @@
   justify-content: space-between;
   gap: 16px;
 }
-
 .academy-logo {
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
 }
-
 .academy-compass-svg {
   width: 28px;
   height: 28px;
 }
-
 .academy-logo-text {
   font-size: 1.25rem;
   font-weight: 700;
   color: #11521d;
   letter-spacing: -0.3px;
 }
-
 .academy-nav-links {
   display: flex;
   align-items: center;
   gap: 28px;
 }
-
 .academy-nav-links button {
   background: transparent;
   border: none;
@@ -59,19 +51,16 @@
   padding: 4px 0;
   transition: color 0.2s;
 }
-
 .academy-nav-links button:hover,
 .academy-nav-links button.active {
   color: #11521d;
   font-weight: 700;
 }
-
 .academy-nav-actions {
   display: flex;
   align-items: center;
   gap: 14px;
 }
-
 .academy-mgmt-btn {
   background-color: #ffffff;
   color: #11521d;
@@ -83,12 +72,10 @@
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 }
-
 .academy-mgmt-btn:hover {
   background-color: #11521d;
   color: #ffffff;
 }
-
 .academy-profile-btn {
   background: transparent;
   border: none;
@@ -98,8 +85,6 @@
   justify-content: center;
   cursor: pointer;
 }
-
-/* Hero Banner */
 .academy-hero {
   position: relative;
   width: 100%;
@@ -107,7 +92,6 @@
   overflow: hidden;
   background-color: #d97706;
 }
-
 .academy-hero-img {
   width: 100%;
   height: 100%;
@@ -115,7 +99,6 @@
   object-position: center;
   display: block;
 }
-
 .academy-hero-overlay {
   position: absolute;
   inset: 0;
@@ -128,14 +111,12 @@
   display: flex;
   align-items: flex-start;
 }
-
 .academy-hero-content {
   max-width: 1180px;
   width: 100%;
   margin: 0 auto;
   padding: 36px 48px;
 }
-
 .academy-hero-content h1 {
   font-size: 2rem;
   font-weight: 800;
@@ -143,7 +124,6 @@
   margin: 0 0 6px 0;
   letter-spacing: -0.4px;
 }
-
 .academy-hero-content p {
   font-size: 1.05rem;
   font-weight: 600;
@@ -151,33 +131,28 @@
   margin: 0;
 }
 
-/* Choose Your Path Section */
 .academy-main {
   max-width: 1040px;
   margin: 0 auto;
   padding: 40px 24px 64px;
   text-align: center;
 }
-
 .academy-section-header h2 {
   font-size: 1.75rem;
   font-weight: 800;
   color: #111827;
   margin: 0 0 6px 0;
 }
-
 .academy-section-header p {
   font-size: 0.9rem;
   color: #4b5563;
   margin: 0 0 36px 0;
 }
-
 .academy-cards-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
 }
-
 .academy-path-card {
   background-color: #ffffff;
   border-radius: 16px;
@@ -189,12 +164,10 @@
   align-items: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-
 .academy-path-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
 }
-
 .academy-icon-circle {
   width: 56px;
   height: 56px;
@@ -211,20 +184,17 @@
   object-fit: contain;
   display: block;
 }
-
 .academy-path-card h3 {
   font-size: 1.05rem;
   font-weight: 700;
   color: #111827;
   margin: 0 0 6px 0;
 }
-
 .academy-path-card p {
   font-size: 0.78rem;
   color: #6b7280;
   margin: 0 0 22px 0;
 }
-
 .academy-start-btn {
   width: 100%;
   max-width: 190px;
@@ -242,31 +212,24 @@
   cursor: pointer;
   transition: background-color 0.2s;
 }
-
 .academy-start-btn:hover {
   background-color: #154e1d;
 }
-
-/* Responsive */
 @media (max-width: 860px) {
   .academy-nav-links {
     display: none;
   }
-
   .academy-cards-grid {
     grid-template-columns: 1fr;
     max-width: 380px;
     margin: 0 auto;
   }
-
   .academy-hero {
     height: 240px;
   }
-
   .academy-hero-content {
     padding: 24px;
   }
-
   .academy-hero-content h1 {
     font-size: 1.5rem;
   }

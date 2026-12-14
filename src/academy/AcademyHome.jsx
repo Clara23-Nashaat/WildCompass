@@ -1,5 +1,4 @@
 import './AcademyHome.css';
-
 function AcademyHome({ onSelectPath, onNavigate }) {
   const paths = [
   {
@@ -23,10 +22,8 @@ function AcademyHome({ onSelectPath, onNavigate }) {
 ];
   return (
     <div className="academy-wrapper">
-      {/* الشريط العلوي (Navbar) */}
       <header className="academy-navbar">
         <div className="academy-nav-container">
-          {/* الشعار */}
           <div
             className="academy-logo"
             onClick={() => onNavigate && onNavigate('home')}
@@ -46,8 +43,6 @@ function AcademyHome({ onSelectPath, onNavigate }) {
             </svg>
             <span className="academy-logo-text">WildCompass</span>
           </div>
-
-          {/* روابط المنتصف */}
           <nav className="academy-nav-links">
             <button type="button" onClick={() => onNavigate && onNavigate('home')}>
               Home
@@ -62,8 +57,6 @@ function AcademyHome({ onSelectPath, onNavigate }) {
               The Compass Academy
             </button>
           </nav>
-
-          {/* أزرار اليمين */}
           <div className="academy-nav-actions">
             <button
               type="button"
@@ -87,8 +80,6 @@ function AcademyHome({ onSelectPath, onNavigate }) {
           </div>
         </div>
       </header>
-
-      {/* البنر الرئيسي (Hero Section) */}
       <section className="academy-hero">
         <img
           src="./public/academy-hero.png.png"
@@ -102,14 +93,11 @@ function AcademyHome({ onSelectPath, onNavigate }) {
           </div>
         </div>
       </section>
-
-      {/* قسم اختيار المسار (Choose Your Path) */}
       <main className="academy-main">
         <div className="academy-section-header">
           <h2>Choose Your Path</h2>
           <p>How do you want to explore</p>
         </div>
-
         <div className="academy-cards-grid">
           {paths.map((path) => (
             <div key={path.id} className="academy-path-card">
@@ -140,5 +128,4 @@ function AcademyHome({ onSelectPath, onNavigate }) {
     </div>
   );
 }
-
 export default AcademyHome;
