@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import './App.css';
+import './index.css';
+
 function LoginScreen({
+  onLoginSuccess,
   onForgotPassword,
   onSwitchToSignUp,
   initialEmail = '',
@@ -12,11 +15,13 @@ function LoginScreen({
     rememberMe: false,
   });
   const [errorMessage, setErrorMessage] = useState('');
+
   useEffect(() => {
     if (initialEmail) {
       setFormData((prev) => ({ ...prev, email: initialEmail }));
     }
   }, [initialEmail]);
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setFormData((prev) => ({
@@ -24,6 +29,7 @@ function LoginScreen({
       [name]: type === 'checkbox' ? checked : value,
     }));
   };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.email.includes('@')) {
@@ -35,8 +41,9 @@ function LoginScreen({
       return;
     }
     setErrorMessage('');
-    alert('Signing in with: ' + formData.email);
+    if (onLoginSuccess) onLoginSuccess(formData.email);
   };
+
   return (
     <div className="page-wrapper">
       <div className="auth-card">
@@ -185,4 +192,5 @@ function LoginScreen({
     </div>
   );
 }
+
 export default LoginScreen;

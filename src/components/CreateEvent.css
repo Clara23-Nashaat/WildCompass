@@ -368,3 +368,16 @@
     font-size: 16px;
   }
 }
+.ce-submit-container {
+  margin-top: 95px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+.ce-submit-btn {
+  width: 240px !important;
+  height: 60px !important;
+  font-size: 30px !important;
+}

@@ -1,163 +1,37 @@
- academy-screens
-import SafeFireGuide from './academy/SafeFireGuide';
-import FireBuilder from './academy/FireBuilder';
-import AcademyHome from './academy/academyHome';
-
- marina1
- main
-import { useState } from 'react';
-import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import StatsRow from './components/StatsRow';
-import ActivitySection from './components/ActivitySection';
-import GearReadiness from './components/GearReadiness';
-import Notifications from './components/Notifications';
-import Profile from './components/Profile';
-import ManagementDashboard from './components/ManagementDashboard';
-import CreateEvent from './components/CreateEvent';
-import AddMember from './components/AddMember';
-import AlexAttendance from './components/AlexAttendance';
-import './App.css';
-
-function App() {
- academy-screens
-  const [screen, setScreen] = useState('academy');
-  const [email, setEmail] = useState('');
-  const [registeredUser, setRegisteredUser] = useState(null);
-  const [selectedFire, setSelectedFire] = useState(null);
-  if (screen === 'academy') {
-    return (
-      <AcademyHome
-        onSelectPath={(pathId) => {
-          if (pathId === 'fire-builder') {
-            setScreen('fire-builder');
-          } else {
-            alert(`Selected path: ${pathId}`);
-          }
-        }}
-        onNavigate={(target) => {
-          if (target === 'login') setScreen('login');
-        }}
-      />
-    );
-  }
-  if (screen === 'fire-builder') {
-    return (
-      <FireBuilder
-        onBackToAcademy={() => setScreen('academy')}
-        onSelectFire={(fireItem) => {
-          setSelectedFire(fireItem);
-          setScreen('safe-fire');
-        }}
-        onNavigate={(target) => {
-          if (target === 'academy') setScreen('academy');
-          if (target === 'login') setScreen('login');
-        }}
-      />
-    );
-  }
-  if (screen === 'safe-fire') {
-    return (
-      <SafeFireGuide
-        selectedFire={selectedFire}
-        onBackToFireBuilder={() => setScreen('fire-builder')}
-        onBackToAcademy={() => setScreen('academy')}
-        onNavigate={(target) => {
-          if (target === 'login') setScreen('login');
-        }}
-      />
-    );
-  }
-  if (screen === 'signup') {
-    return (
-      <SignUpScreen
-        onSwitchToLogin={() => setScreen('login')}
-        onAccountCreated={(userData) => {
-          setRegisteredUser(userData);
-          setEmail(userData.email);
-          setScreen('login');
-        }}
-
-  const [activePage, setActivePage] = useState('home');
-  const [previousPage, setPreviousPage] = useState('management');
-
-  const openCreateEventFrom = (sourcePage) => {
-    setPreviousPage(sourcePage);
-    setActivePage('create-event');
-  };
-
-  const openAddMemberFrom = (sourcePage) => {
-    setPreviousPage(sourcePage);
-    setActivePage('add-member');
-  };
-
-  const openAlexAttendanceFrom = (sourcePage) => {
-    setPreviousPage(sourcePage);
-    setActivePage('alex-attendance');
-  };
-
-  const handleManagementAction = (actionId) => {
-    if (actionId === 'create-event') {
-      openCreateEventFrom('management');
-    } else if (actionId === 'add-member' || actionId === 'addMember') {
-      openAddMemberFrom('management');
-    } else if (actionId === 'alex-attendance' || actionId === 'alexAttendance') {
-      openAlexAttendanceFrom('management');
-    } else {
-      console.log('Selected management action:', actionId);
-    }
-  };
-
-  return (
-    <div className="app-container">
-      <Navbar
-        activePage={activePage}
-        onOpenNotifications={() => setActivePage('notifications')}
-        onOpenProfile={() => setActivePage('profile')}
-        onOpenManagement={() => setActivePage('management')}
-        onGoHome={() => setActivePage('home')}
- main
-      />
-
-      {activePage === 'notifications' ? (
-        <Notifications />
-      ) : activePage === 'profile' ? (
-        <Profile
-          onLogout={() => setActivePage('home')}
-          onCreateEvent={() => openCreateEventFrom('profile')}
-          onAddMember={() => openAddMemberFrom('profile')}
-          onTakeAttendance={() => openAlexAttendanceFrom('profile')}
-        />
-      ) : activePage === 'management' ? (
-        <ManagementDashboard onActionClick={handleManagementAction} />
-      ) : activePage === 'create-event' ? (
-        <CreateEvent
-          onBack={() => setActivePage(previousPage)}
-        />
-      ) : activePage === 'add-member' ? (
-        <AddMember
-          onBack={() => setActivePage(previousPage)}
-        />
-      ) : activePage === 'alex-attendance' ? (
-        <AlexAttendance
-          onBack={() => setActivePage(previousPage)}
-        />
-      ) : (
-        <>
-          <HeroSection />
-          <main className="dashboard-content">
-            <StatsRow />
-            <ActivitySection />
-            <GearReadiness />
-          </main>
-        </>
 import { useState, useRef } from "react";
 import "./App.css";
+
+// Auth Components
+import LoginScreen from "./Loginscreen";
+import SignupScreen from "./signupscreen";
+import ForgotPassword from "./forgotpassword";
+import VerifyEmail from "./VerifyEmail";
+
+// Shared & Marina's Components
 import Navbar from "./components/Navbar";
+import HeroSection from "./components/HeroSection";
+import StatsRow from "./components/StatsRow";
+import ActivitySection from "./components/ActivitySection";
+import GearReadiness from "./components/GearReadiness";
+import Notifications from "./components/Notifications";
+import Profile from "./components/Profile";
+import ManagementDashboard from "./components/ManagementDashboard";
+import CreateEvent from "./components/CreateEvent";
+import AddMember from "./components/AddMember";
+import AlexAttendance from "./components/AlexAttendance";
+
+// Clara's Academy Components
+import SafeFireGuide from "./academy/SafeFireGuide";
+import FireBuilder from "./academy/FireBuilder";
+import AcademyHome from "./academy/academyHome";
+
+// Malak's Shop, Budget Planner & Site Inspection Components
 import Products from "./components/Products";
 import CartDrawer from "./components/CartDrawer";
 import BudgetPlanner from "./components/BudgetPlanner";
 import TripBagResult from "./components/TripBagResult";
+import SiteInspection from "./components/SiteInspection";
+
 const initialProducts = [
   {
     id: 1,
@@ -167,7 +41,9 @@ const initialProducts = [
     price: "1250 LE",
     image: "/images/1.png",
     rating: 4.9,
-    reviewsCount: 45
+    reviewsCount: 45,
+    description: "Spacious 10-person weather-resistant dome tent featuring a waterproof rainfly, breathable mesh windows, and durable fiberglass poles for large scout and family camps.",
+    descriptionAr: "خيمة قبة واسعة تتسع لـ 10 أشخاص ومقاومة للعوامل الجوية، مزودة بغطاء مقاوم للمطر ونوافذ شبكية للتهوية وأعمدة متينة للمخيمات الكبيرة."
   },
   {
     id: 2,
@@ -177,7 +53,9 @@ const initialProducts = [
     price: "140 LE",
     image: "/images/2.png",
     rating: 4.7,
-    reviewsCount: 28
+    reviewsCount: 28,
+    description: "Seasoned dry hardwood bundle paired with fast-igniting firelighters for quick, steady campfires and outdoor cooking even in breezy weather.",
+    descriptionAr: "حزمة حطب جاف عالية الجودة مع مكعبات إشعال سريعة لبدء نار التخييم والطهي في الهواء الطلق بسهولة حتى في الأجواء العاصفة."
   },
   {
     id: 3,
@@ -187,7 +65,9 @@ const initialProducts = [
     price: "150 LE",
     image: "/images/3.png",
     rating: 4.8,
-    reviewsCount: 33
+    reviewsCount: 33,
+    description: "Sturdy rubber-head camping mallet with a non-slip grip and built-in hook for effortlessly hammering and pulling out tent stakes.",
+    descriptionAr: "مطرقة تخييم متينة برأس مطاطي ومقبض مانع للانزلاق مع خطاف مدمج لتثبيت وسحب أوتاد الخيمة بسهولة دون إتلافها."
   },
   {
     id: 4,
@@ -197,7 +77,9 @@ const initialProducts = [
     price: "150 LE",
     image: "/images/4.png",
     rating: 4.6,
-    reviewsCount: 19
+    reviewsCount: 19,
+    description: "Set of 12 heavy-duty steel tent stakes engineered to keep tents, tarps, and canopies securely anchored in soil, grass, or packed sand.",
+    descriptionAr: "طقم مكون من 12 وتد خيمة فولاذي شديد التحمل مصمم لتثبيت الخيام والمظلات بإحكام في التربة أو العشب أو الرمال."
   },
   {
     id: 5,
@@ -207,7 +89,9 @@ const initialProducts = [
     price: "150 LE",
     image: "/images/5.png",
     rating: 4.8,
-    reviewsCount: 41
+    reviewsCount: 41,
+    description: "Compact, lightweight emergency pouch stocked with essential bandages, antiseptic wipes, gauze, and medical tape for quick trail first aid.",
+    descriptionAr: "حقيبة إسعافات أولية مدمجة وخفيفة الوزن تحتوي على الضمادات الأساسية والمناديل المطهرة والشاش للتعامل السريع مع الإصابات الخفيفة."
   },
   {
     id: 6,
@@ -217,7 +101,9 @@ const initialProducts = [
     price: "300 LE",
     image: "/images/6.png",
     rating: 4.9,
-    reviewsCount: 52
+    reviewsCount: 52,
+    description: "Well-organized water-resistant first aid kit equipped with wound dressings, elastic bandages, tweezers, scissors, and emergency supplies for scout patrols.",
+    descriptionAr: "حقيبة إسعافات أولية منظمة ومقاومة للماء مزودة بضمادات الجروح والأربطة الضاغطة والمقص والملقط والمستلزمات الضرورية لفرق الكشافة."
   },
   {
     id: 7,
@@ -227,7 +113,9 @@ const initialProducts = [
     price: "500 LE",
     image: "/images/7.png",
     rating: 5.0,
-    reviewsCount: 64
+    reviewsCount: 64,
+    description: "Comprehensive multi-compartment medical kit containing full trauma dressings, burn gel, splints, and emergency tools for large groups and extended expeditions.",
+    descriptionAr: "حقيبة إسعافات طبية شاملة متعددة الأقسام تحتوي على مستلزمات الجروح والحروق والجبائر وأدوات الطوارئ للمجموعات الكبيرة والرحلات الطويلة."
   },
   {
     id: 8,
@@ -237,7 +125,9 @@ const initialProducts = [
     price: "130 LE",
     image: "/images/8.png",
     rating: 4.7,
-    reviewsCount: 36
+    reviewsCount: 36,
+    description: "Portable 360-degree LED camping lantern offering bright, energy-efficient illumination with a hanging hook for tents and night campsite navigation.",
+    descriptionAr: "فانوس تخييم LED محمول بزاوية إضاءة 360 درجة يوفر إضاءة ساطعة وموفرة للطاقة مع خطاف للتعليق داخل الخيمة أو في المخيم ليلاً."
   },
   {
     id: 9,
@@ -247,7 +137,9 @@ const initialProducts = [
     price: "250 LE",
     image: "/images/9.png",
     rating: 4.6,
-    reviewsCount: 17
+    reviewsCount: 17,
+    description: "Pair of adjustable telescopic aluminum poles built to support rain tarps, sun shades, and tent awnings at customizable heights.",
+    descriptionAr: "طقم مكون من عمودين تلسكوبيين من الألومنيوم القابل لتعديل الارتفاع لدعم المظلات الشمسية وأغطية الخيام بثبات."
   },
   {
     id: 10,
@@ -257,7 +149,9 @@ const initialProducts = [
     price: "850 LE",
     image: "/images/10.png",
     rating: 4.8,
-    reviewsCount: 39
+    reviewsCount: 39,
+    description: "Easy-pitch 5-person dome tent with double-layer weather protection, interior storage pockets, and panoramic ventilation for comfortable overnight stays.",
+    descriptionAr: "خيمة قبة سهلة التركيب تتسع لـ 5 أشخاص بطبقتين للحماية من الطقس وجيوب تخزين داخلية وتهوية ممتازة للمبيت المريح."
   },
   {
     id: 11,
@@ -267,7 +161,9 @@ const initialProducts = [
     price: "95 LE",
     image: "/images/11.png",
     rating: 4.5,
-    reviewsCount: 14
+    reviewsCount: 14,
+    description: "High-strength braided tent ropes woven with reflective threads for high visibility at night, complete with aluminum tensioners for wind stability.",
+    descriptionAr: "حبال تثبيت قوية مجدولة بخيوط عاكسة للضوء لسهولة رؤيتها ليلاً ومنع التعثر، مزودة بمشدات ألومنيوم لضبط الشد في الرياح."
   },
   {
     id: 12,
@@ -277,7 +173,9 @@ const initialProducts = [
     price: "80 LE",
     image: "/images/12.png",
     rating: 4.7,
-    reviewsCount: 23
+    reviewsCount: 23,
+    description: "100% natural kiln-dried firewood logs providing long-lasting heat and steady flames ideal for evening campfires and warmth.",
+    descriptionAr: "أخشاب حطب طبيعية مجففة بنسبة 100% توفر حرارة تدوم طويلاً ولهباً مستقراً مثالياً لجلسات السمر والتدفئة في المخيم."
   },
   {
     id: 13,
@@ -287,7 +185,9 @@ const initialProducts = [
     price: "180 LE",
     image: "/images/13.png",
     rating: 4.6,
-    reviewsCount: 21
+    reviewsCount: 21,
+    description: "Lightweight nesting outdoor cooking pots with foldable heat-resistant handles, designed for compact backpack storage and camp meal prep.",
+    descriptionAr: "طقم أواني طهي خفيف الوزن قابل للتداخل داخل بعضه بمقابض قابلة للطي ومقاومة للحرارة لتوفير المساحة في حقيبة التخييم."
   },
   {
     id: 14,
@@ -297,7 +197,9 @@ const initialProducts = [
     price: "550 LE",
     image: "/images/14.png",
     rating: 4.9,
-    reviewsCount: 48
+    reviewsCount: 48,
+    description: "Complete anodized aluminum camping cookware set with a durable non-stick coating for effortless cooking and quick cleanup outdoors.",
+    descriptionAr: "طقم أواني طهي متكامل من الألومنيوم المؤكسد بطبقة غير لاصقة متينة لطهي الوجبات بسهولة وتنظيف سريع أثناء التخييم."
   },
   {
     id: 15,
@@ -307,7 +209,9 @@ const initialProducts = [
     price: "100 LE",
     image: "/images/15.png",
     rating: 4.6,
-    reviewsCount: 26
+    reviewsCount: 26,
+    description: "Durable moisture-barrier tent footprint that protects your tent floor from rough ground, dampness, and abrasion.",
+    descriptionAr: "مفرش أرضي متين عازل للرطوبة يوضع أسفل الخيمة لحماية أرضيتها من الصخور والرطوبة والتآكل."
   },
   {
     id: 16,
@@ -317,7 +221,9 @@ const initialProducts = [
     price: "200 LE",
     image: "/images/16.png",
     rating: 4.8,
-    reviewsCount: 30
+    reviewsCount: 30,
+    description: "Extra-large heavy-duty protective ground sheet ideal for large family tents, group seating areas, and gear staging.",
+    descriptionAr: "مفرش أرضي كبير الحجم وشديد التحمل مثالي للخيام العائلية الكبيرة أو مناطق الجلوس الجماعية وتنظيم المعدات."
   },
   {
     id: 17,
@@ -327,7 +233,9 @@ const initialProducts = [
     price: "130 LE",
     image: "/images/17.png",
     rating: 4.6,
-    reviewsCount: 18
+    reviewsCount: 18,
+    description: "Smooth, sturdy hardwood support pole crafted for traditional scout pitching, flagpoles, and shelter framing.",
+    descriptionAr: "عمود دعم خشبي صلب ومصقول مصمم لتركيب الخيام الكشفية التقليدية ورفع الأعلام وبناء الهياكل في المخيم."
   },
   {
     id: 18,
@@ -337,7 +245,9 @@ const initialProducts = [
     price: "180 LE",
     image: "/images/18.png",
     rating: 4.8,
-    reviewsCount: 31
+    reviewsCount: 31,
+    description: "Multi-purpose waterproof polyethylene tarp with reinforced rust-proof grommets for ground cover, rain shelter, or gear protection.",
+    descriptionAr: "مشمع متعدد الاستخدامات مقاوم للماء مزود بحلقات معدنية مقواة عند الأطراف لاستخدامه كغطاء أرضي أو مظلة للحماية من المطر."
   },
   {
     id: 19,
@@ -347,7 +257,9 @@ const initialProducts = [
     price: "450 LE",
     image: "/images/19.png",
     rating: 4.7,
-    reviewsCount: 24
+    reviewsCount: 24,
+    description: "Ultra-light, breathable sleeping bag designed for warm-weather nights, packing down neatly into a compact compression sack.",
+    descriptionAr: "حقيبة نوم خفيفة الوزن وجيدة التهوية مصممة لليالي الطقس الدافئ، تُطوى بسهولة داخل جراب مضغوط لسهولة الحمل."
   },
   {
     id: 20,
@@ -357,7 +269,9 @@ const initialProducts = [
     price: "750 LE",
     image: "/images/20.png",
     rating: 4.9,
-    reviewsCount: 42
+    reviewsCount: 42,
+    description: "Insulated cold-weather sleeping bag with a thermal hood and draft collar to trap body heat in desert and mountain nights.",
+    descriptionAr: "حقيبة نوم شتوية معزولة حرارياً مزودة بغطاء للرأس وياقة داخلية لحفظ حرارة الجسم في ليالي الصحراء والجبال الباردة."
   },
   {
     id: 21,
@@ -367,7 +281,9 @@ const initialProducts = [
     price: "45 LE",
     image: "/images/21.png",
     rating: 4.5,
-    reviewsCount: 12
+    reviewsCount: 12,
+    description: "Pack of durable 4cm steel wood nails for quick campsite carpentry, lashing reinforcements, and light wooden repairs.",
+    descriptionAr: "عبوة مسامير خشب فولاذية متينة بطول 4 سم لأعمال النجارة السريعة في المخيم وتثبيت الهياكل الخشبية الخفيفة."
   },
   {
     id: 22,
@@ -377,7 +293,9 @@ const initialProducts = [
     price: "65 LE",
     image: "/images/22.png",
     rating: 4.6,
-    reviewsCount: 15
+    reviewsCount: 15,
+    description: "Thick 6cm heavy-duty steel nails built for strong timber joints, pioneering structures, and tough ground anchoring.",
+    descriptionAr: "مسامير فولاذية سميكة شديدة التحمل بطول 6 سم مخصصة لربط الأخشاب الثقيلة وبناء المنشآت الكشفية والتثبيت القوي."
   },
   {
     id: 23,
@@ -387,7 +305,9 @@ const initialProducts = [
     price: "250 LE",
     image: "/images/23.png",
     rating: 4.8,
-    reviewsCount: 29
+    reviewsCount: 29,
+    description: "Foldable stainless steel campfire grill grate with sturdy legs that sits directly over open flames or hot coals for outdoor grilling.",
+    descriptionAr: "شبكة شواء من الفولاذ المقاوم للصدأ قابلة للطي بأرجل ثابتة تُوضع مباشرة فوق النار أو الفحم للشواء في الهواء الطلق."
   },
   {
     id: 24,
@@ -397,7 +317,9 @@ const initialProducts = [
     price: "120 LE",
     image: "/images/24.png",
     rating: 4.9,
-    reviewsCount: 37
+    reviewsCount: 37,
+    description: "All-weather ferrocerium rod, striker, and waterproof tinder kit that produces high-temperature sparks in rain, wind, or high altitude.",
+    descriptionAr: "طقم إشعال نار يعمل في جميع الظروف الجوية مكون من حجر قدح ومكشط ومادة اشتعال مقاومة للماء لتوليد شرارة قوية حتى في المطر."
   },
   {
     id: 25,
@@ -407,7 +329,9 @@ const initialProducts = [
     price: "550 LE",
     image: "/images/25.png",
     rating: 4.8,
-    reviewsCount: 27
+    reviewsCount: 27,
+    description: "Aerodynamic sand-resistant tent engineered with fine-mesh dust barriers and reinforced wind poles for desert expeditions.",
+    descriptionAr: "خيمة انسيابية مقاومة للرمال مصممة بشبك دقيق لمنع الأتربة وأعمدة مقواة لتحمل الرياح في رحلات التخييم الصحراوية."
   },
   {
     id: 26,
@@ -417,7 +341,9 @@ const initialProducts = [
     price: "75 LE",
     image: "/images/26.png",
     rating: 4.7,
-    reviewsCount: 21
+    reviewsCount: 21,
+    description: "3kg bag of high-density natural lump charcoal that lights easily, burns hot with minimal smoke, and lasts for extended grilling.",
+    descriptionAr: "شيكارة فحم طبيعي عالي الكثافة بوزن 3 كجم يشتعل بسهولة ويعطي حرارة قوية بأقل دخان ويدوم لفترة طويلة للشواء."
   },
   {
     id: 27,
@@ -427,7 +353,9 @@ const initialProducts = [
     price: "55 LE",
     image: "/images/27.png",
     rating: 4.6,
-    reviewsCount: 19
+    reviewsCount: 19,
+    description: "Box of 32 odorless, moisture-resistant firelighter cubes that ignite charcoal and firewood safely within seconds.",
+    descriptionAr: "علبة تحتوي على 32 مكعب إشعال عديم الرائحة ومقاوم للرطوبة لإشعال الفحم والحطب بأمان خلال ثوانٍ."
   },
   {
     id: 28,
@@ -437,7 +365,9 @@ const initialProducts = [
     price: "200 LE",
     image: "/images/28.png",
     rating: 4.9,
-    reviewsCount: 34
+    reviewsCount: 34,
+    description: "Forged carbon-steel camp hatchet with an ergonomic hickory wood handle for splitting kindling, clearing brush, and hammering stakes.",
+    descriptionAr: "فأس تخييم من الفولاذ الكربوني المقوى بمقبض خشبي مريح لتقطيع الحطب وتجهيز موقع التخييم ودق الأوتاد."
   },
   {
     id: 29,
@@ -447,7 +377,9 @@ const initialProducts = [
     price: "150 LE",
     image: "/images/29.png",
     rating: 4.7,
-    reviewsCount: 16
+    reviewsCount: 16,
+    description: "High-visibility green astronomy laser pointer with a long-range beam ideal for stargazing, constellation pointing, and night signaling.",
+    descriptionAr: "مؤشر ليزر أخضر عالي الوضوح ومدى بعيد مثالي لرصد النجوم وتحديد الأبراج الفلكية والإشارات الليلية في المخيم."
   },
   {
     id: 30,
@@ -457,7 +389,9 @@ const initialProducts = [
     price: "35 LE",
     image: "/images/30.png",
     rating: 4.8,
-    reviewsCount: 22
+    reviewsCount: 22,
+    description: "Loud, crisp stainless-steel scout whistle complete with a woven neck lanyard for patrol formations, games, and emergency signaling.",
+    descriptionAr: "صافرة كشفية معدنية بصوت عالٍ وواضح مزودة بحبل تعليق للرقبة لتنظيم الطوابير والأنشطة وإشارات الطوارئ."
   },
   {
     id: 31,
@@ -467,7 +401,9 @@ const initialProducts = [
     price: "200 LE",
     image: "/images/31.png",
     rating: 4.7,
-    reviewsCount: 25
+    reviewsCount: 25,
+    description: "Collapsible steel-frame camp chair with a built-in cup holder and carry bag for comfortable seating around the campfire.",
+    descriptionAr: "كرسي تخييم قابل للطي بإطار فولاذي متين مزود بحامل أكواب وحقيبة حمل للجلوس المريح حول نار المخيم."
   },
   {
     id: 32,
@@ -477,7 +413,9 @@ const initialProducts = [
     price: "90 LE",
     image: "/images/32.png",
     rating: 4.8,
-    reviewsCount: 20
+    reviewsCount: 20,
+    description: "10-meter braided white cotton-blend scout rope designed for knot-tying practice, pioneering lashings, and utility camp tasks.",
+    descriptionAr: "حبل كشافة أبيض مجدول بطول 10 أمتار مثالي للتدريب على العقد والربطات الكشفية وبناء النماذج والاستخدامات المتعددة."
   }
 ];
 
@@ -486,6 +424,18 @@ function getNumericPrice(priceText) {
 }
 
 function App() {
+  const [authScreen, setAuthScreen] = useState("login");
+  const [authEmail, setAuthEmail] = useState("");
+  const [activePage, setActivePage] = useState("home");
+  const [previousPage, setPreviousPage] = useState("management");
+  const [lang, setLang] = useState("en");
+  const [darkMode, setDarkMode] = useState(false);
+
+  // Clara's Academy States
+  const [academyScreen, setAcademyScreen] = useState("academy");
+  const [selectedFire, setSelectedFire] = useState(null);
+
+  // Malak's Shop, Budget Planner & Inspection States
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortBy, setSortBy] = useState("Most Popular");
   const [searchQuery, setSearchQuery] = useState("");
@@ -493,9 +443,6 @@ function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
   const [toastType, setToastType] = useState("success");
-  const [activeNav, setActiveNav] = useState("Shop All");
-  const [lang, setLang] = useState("en");
-  const [darkMode, setDarkMode] = useState(false);
   const [favorites, setFavorites] = useState([]);
   const [userRatings, setUserRatings] = useState({});
   const [priceMax, setPriceMax] = useState(2000);
@@ -507,6 +454,33 @@ function App() {
   const [planData, setPlanData] = useState({ budget: 1500, tripType: "Desert" });
   const productsSectionRef = useRef(null);
 
+  const openCreateEventFrom = (sourcePage) => {
+    setPreviousPage(sourcePage);
+    setActivePage("create-event");
+  };
+
+  const openAddMemberFrom = (sourcePage) => {
+    setPreviousPage(sourcePage);
+    setActivePage("add-member");
+  };
+
+  const openAlexAttendanceFrom = (sourcePage) => {
+    setPreviousPage(sourcePage);
+    setActivePage("alex-attendance");
+  };
+
+  const handleManagementAction = (actionId) => {
+    if (actionId === "create-event") {
+      openCreateEventFrom("management");
+    } else if (actionId === "add-member" || actionId === "addMember") {
+      openAddMemberFrom("management");
+    } else if (actionId === "alex-attendance" || actionId === "alexAttendance") {
+      openAlexAttendanceFrom("management");
+    } else {
+      console.log("Selected management action:", actionId);
+    }
+  };
+
   const handleOpenProductModal = (product) => {
     setSelectedProduct(product);
     setModalQty(1);
@@ -517,7 +491,6 @@ function App() {
     setSearchQuery("");
     setSortBy("Most Popular");
     setShowAllMode(true);
-
     setTimeout(() => {
       productsSectionRef.current?.scrollIntoView({ behavior: "smooth" });
     }, 60);
@@ -552,7 +525,6 @@ function App() {
         ? `Added ${count} items to cart`
         : "Added to cart"
     );
-
     setTimeout(() => {
       setToastMessage("");
     }, 2000);
@@ -568,10 +540,8 @@ function App() {
       if (idx === -1) return prev;
       return prev.filter((_, i) => i !== idx);
     });
-
     setToastType("error");
     setToastMessage(lang === "ar" ? "تم الحذف من السلة" : "Removed from cart");
-
     setTimeout(() => {
       setToastMessage("");
     }, 2000);
@@ -615,36 +585,181 @@ function App() {
     0
   );
 
+  const handleNavigate = (target) => {
+    const key = String(target).toLowerCase();
+    if (key.includes("shop")) {
+      setActivePage("shop");
+    } else if (key.includes("budget")) {
+      setActivePage("budget");
+      setPlannerStep("form");
+    } else if (key.includes("inspection")) {
+      setActivePage("inspection");
+    } else if (key.includes("academy")) {
+      setActivePage("academy");
+      setAcademyScreen("academy");
+    } else if (key.includes("management")) {
+      setActivePage("management");
+    } else if (key.includes("notification")) {
+      setActivePage("notifications");
+    } else if (key.includes("profile")) {
+      setActivePage("profile");
+    } else {
+      setActivePage("home");
+    }
+  };
+
+  if (authScreen === "login") {
+    return (
+      <LoginScreen
+        initialEmail={authEmail}
+        onLoginSuccess={() => {
+          setAuthScreen("authenticated");
+          setActivePage("home");
+        }}
+        onSwitchToSignUp={() => setAuthScreen("signup")}
+        onForgotPassword={() => setAuthScreen("forgot")}
+      />
+    );
+  }
+
+  if (authScreen === "signup") {
+    return (
+      <SignupScreen
+        onSwitchToLogin={() => setAuthScreen("login")}
+        onAccountCreated={(data) => {
+          setAuthEmail(data?.email || "");
+          setAuthScreen("login");
+        }}
+      />
+    );
+  }
+
+  if (authScreen === "forgot") {
+    return (
+      <ForgotPassword
+        onBackToLogin={() => setAuthScreen("login")}
+        onCodeSent={(email) => {
+          setAuthEmail(email);
+          setAuthScreen("verify");
+        }}
+      />
+    );
+  }
+
+  if (authScreen === "verify") {
+    return (
+      <VerifyEmail
+        email={authEmail}
+        onBackToLogin={() => setAuthScreen("login")}
+        onVerified={() => setAuthScreen("login")}
+      />
+    );
+  }
+
   return (
     <div
       dir={lang === "ar" ? "rtl" : "ltr"}
       className={`app-container ${darkMode ? "dark-mode" : ""}`}
     >
       <Navbar
+        activePage={activePage}
+        activeNav={activePage}
+        onSelectNav={handleNavigate}
+        onNavigate={handleNavigate}
+        onOpenNotifications={() => setActivePage("notifications")}
+        onOpenProfile={() => setActivePage("profile")}
+        onOpenManagement={() => setActivePage("management")}
+        onGoHome={() => setActivePage("home")}
         cartCount={cartItems.length}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         onOpenCart={() => setIsCartOpen(true)}
-        activeNav={activeNav}
-        onSelectNav={(navKey) => {
-          setActiveNav(navKey);
-          if (navKey === "Budget Planner") {
-            setPlannerStep("form");
-          }
-        }}
         lang={lang}
         onToggleLang={() => setLang((prev) => (prev === "en" ? "ar" : "en"))}
         darkMode={darkMode}
         onToggleDarkMode={() => setDarkMode((prev) => !prev)}
       />
 
-      {activeNav === "Budget Planner" ? (
-        plannerStep === "bag" ? (
+      {activePage === "notifications" ? (
+        <Notifications />
+      ) : activePage === "profile" ? (
+        <Profile
+          onLogout={() => setAuthScreen("login")}
+          onCreateEvent={() => openCreateEventFrom("profile")}
+          onAddMember={() => openAddMemberFrom("profile")}
+          onTakeAttendance={() => openAlexAttendanceFrom("profile")}
+        />
+      ) : activePage === "management" ? (
+        <ManagementDashboard onActionClick={handleManagementAction} />
+      ) : activePage === "create-event" ? (
+        <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+          <CreateEvent onBack={() => setActivePage(previousPage)} />
+        </div>
+      ) : activePage === "add-member" ? (
+        <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+          <AddMember onBack={() => setActivePage(previousPage)} />
+        </div>
+      ) : activePage === "alex-attendance" ? (
+        <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+          <AlexAttendance onBack={() => setActivePage(previousPage)} />
+        </div>
+      ) : activePage === "academy" ? (
+        academyScreen === "fire-builder" ? (
+          <FireBuilder
+            onBackToAcademy={() => setAcademyScreen("academy")}
+            onSelectFire={(fireItem) => {
+              setSelectedFire(fireItem);
+              setAcademyScreen("safe-fire");
+            }}
+            onNavigate={(target) => {
+              if (target === "academy") setAcademyScreen("academy");
+              else handleNavigate(target);
+            }}
+          />
+        ) : academyScreen === "safe-fire" ? (
+          <SafeFireGuide
+            selectedFire={selectedFire}
+            onBackToFireBuilder={() => setAcademyScreen("fire-builder")}
+            onBackToAcademy={() => setAcademyScreen("academy")}
+            onNavigate={(target) => {
+              if (target === "academy") setAcademyScreen("academy");
+              else handleNavigate(target);
+            }}
+          />
+        ) : (
+          <AcademyHome
+            onSelectPath={(pathId) => {
+              if (pathId === "fire-builder") {
+                setAcademyScreen("fire-builder");
+              } else {
+                alert(`Selected path: ${pathId}`);
+              }
+            }}
+            onNavigate={handleNavigate}
+          />
+        )
+      ) : activePage === "inspection" ? (
+        <SiteInspection
+          lang={lang}
+          onNext={(photoData) => {
+            console.log("Uploaded site photo:", photoData);
+          }}
+        />
+      ) : activePage === "budget" ? (
+        plannerStep === "inspection" ? (
+          <SiteInspection
+            lang={lang}
+            onNext={(photoData) => {
+              console.log("Uploaded site photo:", photoData);
+            }}
+          />
+        ) : plannerStep === "bag" ? (
           <TripBagResult
             allProducts={initialProducts}
             planData={planData}
             lang={lang}
             onBackToPlanner={() => setPlannerStep("form")}
+            onSeeHowToPack={() => setPlannerStep("inspection")}
             onAddKitToCart={(kitItems) => {
               kitItems.forEach((item) => handleAddToCart(item, 1));
               setIsCartOpen(true);
@@ -659,7 +774,7 @@ function App() {
             }}
           />
         )
-      ) : (
+      ) : activePage === "shop" ? (
         <Products
           sectionRef={productsSectionRef}
           products={displayedProducts}
@@ -690,6 +805,15 @@ function App() {
           }}
           onShopCollection={handleShopCollection}
         />
+      ) : (
+        <>
+          <HeroSection />
+          <main className="dashboard-content">
+            <StatsRow />
+            <ActivitySection />
+            <GearReadiness />
+          </main>
+        </>
       )}
 
       {selectedProduct && (
@@ -902,7 +1026,6 @@ function App() {
           </span>
           <span>{toastMessage}</span>
         </div>
- main
       )}
     </div>
   );

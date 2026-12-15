@@ -2,10 +2,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   width: 100%;
   min-height: 80px;
-  padding: 10px 28px;
+  padding: 10px 24px;
   box-sizing: border-box;
   background-color: #FFFFFF;
   border-bottom: 1px solid #E5E7EB;
@@ -20,14 +20,14 @@
 }
 
 .nav-logo {
-  width: 57px;
-  height: 70px;
+  width: 48px;
+  height: 58px;
   object-fit: contain;
 }
 
 .nav-title {
   font-weight: 700;
-  font-size: clamp(20px, 1.8vw, 28px);
+  font-size: clamp(18px, 1.5vw, 24px);
   line-height: 100%;
   color: #285024;
   white-space: nowrap;
@@ -37,9 +37,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: nowrap;
+  flex: 1;
+  min-width: 0;
   list-style: none;
-  gap: clamp(14px, 2.2vw, 40px);
+  gap: clamp(10px, 1.5vw, 26px);
   margin: 0;
   padding: 0;
 }
@@ -51,7 +52,7 @@
 .nav-links a {
   text-decoration: none;
   font-weight: 500;
-  font-size: clamp(13px, 1.05vw, 18px);
+  font-size: clamp(12.5px, 0.95vw, 15.5px);
   line-height: 100%;
   color: #000000;
   position: relative;
@@ -69,8 +70,7 @@
   left: 50%;
   transform: translateX(-50%);
   bottom: -10px;
-  width: 147px;
-  max-width: 100%;
+  width: 100%;
   height: 4px;
   background-color: #3A9E53;
   border-radius: 2px;
@@ -79,8 +79,14 @@
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-inline-start: auto;
   flex-shrink: 0;
+}
+
+.nav-actions input {
+  width: clamp(140px, 14vw, 230px) !important;
 }
 
 .icon-btn {
@@ -94,13 +100,13 @@
 }
 
 .bell-icon {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
 }
 
 .user-icon {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
 }
 
 .bell-btn {
@@ -113,7 +119,7 @@
   bottom: -10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 41.01px;
+  width: 36px;
   height: 0px;
   border-bottom: 4px solid #3A9E53;
 }
@@ -128,7 +134,7 @@
   bottom: -10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 41.01px;
+  width: 36px;
   height: 0px;
   border-bottom: 4px solid #3A9E53;
 }
