@@ -1662,3 +1662,465 @@ body {
     padding: 24px 20px 32px;
   }
 }
+/* Budget Planner Custom Overrides */
+.wcf-budget-section {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.wcf-budget-hero {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  border-radius: 0 !important;
+}
+
+.wcf-budget-hero-bg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.wcf-budget-hero-overlay h2,
+.wcf-budget-hero-overlay p {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.wcf-budget-icon-circle {
+  width: 78px !important;
+  height: 78px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.wcf-budget-card-icon {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transform: scale(1.38) !important;
+}
+/* =========================================================
+   Cart / Bag Modal Styles (Scoped strictly to .cart-backdrop)
+   ========================================================= */
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.bag-modal {
+  background: #ffffff;
+  color: #162419;
+  width: 100%;
+  max-width: 920px;
+  max-height: 88vh;
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.bag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 28px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f8fbf9;
+}
+
+.bag-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bag-brand {
+  font-weight: 800;
+  font-size: 20px;
+  color: #285024;
+}
+
+.bag-budget-pill {
+  background: #e6f4ea;
+  color: #2e7d32;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.bag-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.bag-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #162419;
+}
+
+.bag-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.bag-close-btn:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.bag-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  padding: 24px 28px;
+  overflow-y: auto;
+}
+
+.bag-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 20px;
+  background: #f9fafb;
+  border: 1.5px dashed #d1d5db;
+  border-radius: 18px;
+  color: #4b5563;
+}
+
+.bag-empty-state p {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 6px;
+}
+
+.bag-empty-state span {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.bag-items-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bag-item-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.bag-item-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  background: #f3f7f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.bag-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bag-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.bag-item-name {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #162419;
+}
+
+.bag-item-name span {
+  color: #3A9E53;
+  font-weight: 800;
+}
+
+.bag-item-price {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+.qty-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #1f2937;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn:hover {
+  background: #e6f4ea;
+  border-color: #3A9E53;
+}
+
+.qty-btn.remove-item-btn {
+  margin-inline-start: 6px;
+  color: #dc2626;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.qty-count {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.bag-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bag-summary-card {
+  background: #f8fbf9;
+  border: 1px solid #dce8df;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.bag-summary-title {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #162419;
+}
+
+.bag-summary-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.bag-summary-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #374151;
+}
+
+.bag-total-box {
+  border-top: 1px solid #d1dfd5;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bag-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 800;
+  color: #162419;
+}
+
+.bag-budget-status {
+  display: inline-block;
+  width: fit-content;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.bag-budget-status.neutral,
+.bag-budget-status.on-budget {
+  background: #e6f4ea;
+  color: #2e7d32;
+}
+
+.bag-budget-status.over-budget {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.bag-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bag-primary-btn {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 12px;
+  border: none;
+  background: #3A9E53;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.bag-primary-btn:hover {
+  background: #2e8443;
+}
+
+.bag-secondary-btn {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1.5px solid #3A9E53;
+  background: #ffffff;
+  color: #2e7d32;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.bag-secondary-btn:hover {
+  background: #f0fdf4;
+}
+
+@media (max-width: 768px) {
+  .bag-content {
+    grid-template-columns: 1fr;
+  }
+  .bag-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .bag-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+/* =========================================================
+   Toast Notification & Products Add-to-Cart Hover Fix
+   ========================================================= */
+.toast-notification {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: #1f5132;
+  color: #ffffff;
+  padding: 14px 22px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+  z-index: 10000;
+  animation: toastSlideUp 0.25s ease-out;
+}
+
+.toast-notification.toast-error {
+  background: #dc2626;
+}
+
+.toast-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover & active effect for the Add to Cart button inside product cards */
+.wcf-card > div:last-child > button[type="button"] {
+  transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease !important;
+}
+
+.wcf-card > div:last-child > button[type="button"]:hover {
+  background-color: #256b38 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 107, 56, 0.32);
+}
+
+.wcf-card > div:last-child > button[type="button"]:active {
+  transform: translateY(0);
+}

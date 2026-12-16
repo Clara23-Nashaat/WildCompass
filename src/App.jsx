@@ -551,6 +551,11 @@ function App() {
     setCartItems((prevItems) =>
       prevItems.filter((item) => String(item.id ?? item.name) !== String(itemKey))
     );
+    setToastType("error");
+    setToastMessage(lang === "ar" ? "تم الحذف من السلة" : "Removed from cart");
+    setTimeout(() => {
+      setToastMessage("");
+    }, 2000);
   }
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
