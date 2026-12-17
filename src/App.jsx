@@ -1,13 +1,13 @@
 import { useState, useRef } from "react";
 import "./App.css";
 
-// Auth Components
+import WelcomePage from "./components/WelcomePage";
+
 import LoginScreen from "./Loginscreen";
 import SignupScreen from "./signupscreen";
 import ForgotPassword from "./forgotpassword";
 import VerifyEmail from "./VerifyEmail";
 
-// Shared & Marina's Components
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import StatsRow from "./components/StatsRow";
@@ -20,13 +20,11 @@ import CreateEvent from "./components/CreateEvent";
 import AddMember from "./components/AddMember";
 import AlexAttendance from "./components/AlexAttendance";
 
-// Clara's Academy Components
 import SafeFireGuide from "./academy/SafeFireGuide";
 import FireBuilder from "./academy/FireBuilder";
 import AcademyHome from "./academy/academyHome";
 import KnotGuide from './academy/KnotGuide';
 
-// Malak's Shop, Budget Planner & Site Inspection Components
 import Products from "./components/Products";
 import CartDrawer from "./components/CartDrawer";
 import BudgetPlanner from "./components/BudgetPlanner";
@@ -425,23 +423,22 @@ function getNumericPrice(priceText) {
 }
 
 function App() {
-  const [authScreen, setAuthScreen] = useState("login");
+  const [authScreen, setAuthScreen] = useState("welcome");
   const [authEmail, setAuthEmail] = useState("");
   const [activePage, setActivePage] = useState("home");
   const [previousPage, setPreviousPage] = useState("management");
   const [lang, setLang] = useState("en");
   const [darkMode, setDarkMode] = useState(false);
 
-  // Clara's Academy States
   const [academyScreen, setAcademyScreen] = useState("academy");
   const [selectedFire, setSelectedFire] = useState(null);
 
-  // Malak's Shop, Budget Planner & Inspection States
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortBy, setSortBy] = useState("Most Popular");
   const [searchQuery, setSearchQuery] = useState("");
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+
   const [toastMessage, setToastMessage] = useState("");
   const [toastType, setToastType] = useState("success");
   const [favorites, setFavorites] = useState([]);
@@ -613,6 +610,10 @@ function App() {
       setActivePage("home");
     }
   };
+
+  if (authScreen === "welcome") {
+    return <WelcomePage onGetStarted={() => setAuthScreen("login")} />;
+  }
 
   if (authScreen === "login") {
     return (

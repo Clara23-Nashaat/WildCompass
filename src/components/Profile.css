@@ -186,24 +186,11 @@
 }
 
 .profile-card--right {
-  padding: 35px 48px 34px 50px;
+  padding: 46px 48px 34px 50px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-}
-
-.account-email-header {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-}
-
-.account-compass-icon {
-  width: 57px;
-  height: 69.73px;
-  transform: rotate(-0.25deg);
-  object-fit: contain;
-  flex-shrink: 0;
+  justify-content: flex-start;
+  gap: 22px;
 }
 
 .account-email-text {
@@ -219,9 +206,9 @@
 .account-meta-list {
   display: flex;
   flex-direction: column;
-  gap: 34px;
-  margin-top: 26px;
-  margin-bottom: 10px;
+  gap: 22px;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .account-meta-row {
@@ -242,7 +229,7 @@
 .account-meta-texts {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .account-meta-label {
@@ -264,7 +251,7 @@
 }
 
 .change-password-section {
-  margin-top: 22px;
+  margin-top: 12px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -356,6 +343,25 @@
   line-height: 100%;
   letter-spacing: 0%;
   color: #FFFFFF;
+}
+
+.forgot-password-link {
+  margin-top: -6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  align-self: flex-start;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #3A9E53;
+}
+
+.forgot-password-link:hover {
+  text-decoration: underline;
 }
 
 .password-status-msg {

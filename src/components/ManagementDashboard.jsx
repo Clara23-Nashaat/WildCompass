@@ -54,39 +54,77 @@ function ManagementDashboard({ onActionClick }) {
         <p className="mgmt-section-subtitle">Choose an administrative action</p>
 
         <div className="mgmt-cards-grid">
-          {managementCards.map((card) => (
-            <div key={card.id} className="mgmt-card">
-              <div className="mgmt-card-icon-circle">
-                <img
-                  src={card.icon}
-                  alt={card.title}
-                  width={card.iconWidth}
-                  height={card.iconHeight}
-                  className="mgmt-card-icon"
-                />
+          {managementCards.map((card) => {
+            const isCenteredBtn =
+              card.id === 'create-event' || card.id === 'add-member';
+
+            return (
+              <div key={card.id} className="mgmt-card">
+                <div className="mgmt-card-icon-circle">
+                  <img
+                    src={card.icon}
+                    alt={card.title}
+                    width={card.iconWidth}
+                    height={card.iconHeight}
+                    className="mgmt-card-icon"
+                  />
+                </div>
+
+                <h3 className="mgmt-card-title">{card.title}</h3>
+                <p className="mgmt-card-desc">{card.description}</p>
+
+                <button
+                  type="button"
+                  className="mgmt-card-btn"
+                  style={
+                    isCenteredBtn
+                      ? {
+                          position: 'relative',
+                          display: 'block',
+                          padding: 0,
+                        }
+                      : undefined
+                  }
+                  onClick={() => {
+                    if (onActionClick) onActionClick(card.id);
+                  }}
+                >
+                  <span
+                    className="mgmt-card-btn-text"
+                    style={
+                      isCenteredBtn
+                        ? {
+                            position: 'absolute',
+                            left: '50%',
+                            top: '50%',
+                            transform: 'translate(-58%, -50%)',
+                          }
+                        : undefined
+                    }
+                  >
+                    {card.buttonText}
+                  </span>
+                  <img
+                    src={arrowRightIcon}
+                    alt=""
+                    width={42}
+                    height={42}
+                    className="mgmt-card-btn-arrow"
+                    style={
+                      isCenteredBtn
+                        ? {
+                            position: 'absolute',
+                            right: '8px',
+                            top: '50%',
+                            transform: 'translateY(-50%)',
+                          }
+                        : undefined
+                    }
+                  />
+                </button>
               </div>
-
-              <h3 className="mgmt-card-title">{card.title}</h3>
-              <p className="mgmt-card-desc">{card.description}</p>
-
-              <button
-                type="button"
-                className="mgmt-card-btn"
-                onClick={() => {
-                  if (onActionClick) onActionClick(card.id);
-                }}
-              >
-                <span className="mgmt-card-btn-text">{card.buttonText}</span>
-                <img
-                  src={arrowRightIcon}
-                  alt=""
-                  width={42}
-                  height={42}
-                  className="mgmt-card-btn-arrow"
-                />
-              </button>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -340,26 +340,26 @@ function AddMember() {
                   </div>
                 </div>
               </div>
-
-              <div className="am-submit-area">
-                <button type="submit" className="am-submit-btn">
-                  Add Member
-                </button>
-
-                {statusMessage.text && (
-                  <p
-                    className={`am-status-msg ${
-                      statusMessage.type === 'success'
-                        ? 'am-status-msg--success'
-                        : 'am-status-msg--error'
-                    }`}
-                    role="status"
-                  >
-                    {statusMessage.text}
-                  </p>
-                )}
-              </div>
             </div>
+          </div>
+
+          <div className="am-submit-area">
+            <button type="submit" className="am-submit-btn">
+              Add Member
+            </button>
+
+            {statusMessage.text && (
+              <p
+                className={`am-status-msg ${
+                  statusMessage.type === 'success'
+                    ? 'am-status-msg--success'
+                    : 'am-status-msg--error'
+                }`}
+                role="status"
+              >
+                {statusMessage.text}
+              </p>
+            )}
           </div>
         </form>
       </div>
