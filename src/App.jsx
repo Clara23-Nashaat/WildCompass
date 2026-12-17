@@ -24,6 +24,7 @@ import AlexAttendance from "./components/AlexAttendance";
 import SafeFireGuide from "./academy/SafeFireGuide";
 import FireBuilder from "./academy/FireBuilder";
 import AcademyHome from "./academy/academyHome";
+import KnotGuide from './academy/KnotGuide';
 
 // Malak's Shop, Budget Planner & Site Inspection Components
 import Products from "./components/Products";
@@ -708,7 +709,7 @@ function App() {
         <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
           <AlexAttendance onBack={() => setActivePage(previousPage)} />
         </div>
-      ) : activePage === "academy" ? (
+) : activePage === "academy" ? (
         academyScreen === "fire-builder" ? (
           <FireBuilder
             onBackToAcademy={() => setAcademyScreen("academy")}
@@ -731,11 +732,49 @@ function App() {
               else handleNavigate(target);
             }}
           />
+        ) : academyScreen === "knot-guide" ? (
+          <KnotGuide
+            onBackToAcademy={() => setAcademyScreen("academy")}
+            onNavigate={(target) => {
+              if (target === "academy") setAcademyScreen("academy");
+              else handleNavigate(target);
+            }}
+          />
+        ) : academyScreen === "site-inspection" ? (
+          <div>
+            <div style={{ maxWidth: "1040px", margin: "16px auto 0", padding: "0 24px" }}>
+              <button
+                type="button"
+                onClick={() => setAcademyScreen("academy")}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  color: "#11521d",
+                  fontWeight: 600,
+                  fontSize: "0.9rem",
+                  cursor: "pointer",
+                  padding: "4px 2px",
+                }}
+              >
+                ← The Compass Academy
+              </button>
+            </div>
+            <SiteInspection
+              lang={lang}
+              onNext={(photoData) => {
+                console.log("Uploaded site photo:", photoData);
+              }}
+            />
+          </div>
         ) : (
           <AcademyHome
             onSelectPath={(pathId) => {
               if (pathId === "fire-builder") {
                 setAcademyScreen("fire-builder");
+              } else if (pathId === "knot-guide") {
+                setAcademyScreen("knot-guide");
+              } else if (pathId === "site-inspection" || pathId === "inspection") {
+                setAcademyScreen("site-inspection");
               } else {
                 alert(`Selected path: ${pathId}`);
               }

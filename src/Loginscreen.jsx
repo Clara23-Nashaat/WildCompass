@@ -86,6 +86,65 @@ function LoginScreen({
           <h1 className="title">Welcome Back</h1>
           <p className="subtitle">sign in to continue your scout camping journey</p>
           {errorMessage && <div className="error-alert">{errorMessage}</div>}
+          
+          <style>{`
+            .page-wrapper .input-group {
+              display: flex;
+              flex-direction: column;
+              width: 100%;
+              margin-bottom: 14px;
+            }
+            .page-wrapper .input-group label {
+              display: block;
+              margin-bottom: 6px;
+              font-weight: 600;
+              text-align: left;
+            }
+            .page-wrapper .input-group input[type="email"],
+            .page-wrapper .input-group input[type="password"],
+            .page-wrapper .input-group input[type="text"] {
+              width: 100% !important;
+              max-width: 100% !important;
+              box-sizing: border-box !important;
+              margin: 0 !important;
+              height: 44px;
+              padding: 10px 14px;
+              border-radius: 8px;
+            }
+            .page-wrapper .password-wrapper {
+              position: relative;
+              width: 100% !important;
+              display: flex;
+              align-items: center;
+            }
+            .page-wrapper .password-wrapper input {
+              width: 100% !important;
+              padding-right: 42px !important;
+            }
+            .page-wrapper .toggle-password {
+              position: absolute;
+              right: 12px;
+              top: 50%;
+              transform: translateY(-50%);
+              background: transparent !important;
+              border: none !important;
+              padding: 0 !important;
+              width: auto !important;
+              cursor: pointer;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+            .page-wrapper .btn-primary {
+              width: 100% !important;
+              max-width: 100% !important;
+              margin-left: 0 !important;
+              margin-right: 0 !important;
+              display: block !important;
+              text-align: center !important;
+              box-sizing: border-box !important;
+            }
+          `}</style>
           <form onSubmit={handleSubmit}>
             <div className="input-group">
               <label>Email</label>

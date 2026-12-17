@@ -1,5 +1,4 @@
 import './AcademyHome.css';
-
 function AcademyHome({ onSelectPath, onNavigate }) {
   const paths = [
     {
@@ -21,7 +20,6 @@ function AcademyHome({ onSelectPath, onNavigate }) {
       icon: <img src="/location.png" alt="Site Inspection" className="academy-card-icon-img" />,
     },
   ];
-
   return (
     <div className="academy-wrapper">
       <section className="academy-hero">
@@ -72,5 +70,4 @@ function AcademyHome({ onSelectPath, onNavigate }) {
     </div>
   );
 }
-
 export default AcademyHome;
