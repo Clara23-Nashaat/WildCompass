@@ -162,6 +162,12 @@
   background-color: #116828;
 }
 
+.mgmt-card-btn--create-event {
+  position: relative;
+  justify-content: center;
+  padding: 0 46px;
+}
+
 .mgmt-card-btn-text {
   font-family: 'Inter', sans-serif;
   font-weight: 700;
@@ -170,6 +176,10 @@
   letter-spacing: 0%;
   color: #FFFFFF;
   white-space: nowrap;
+}
+
+.mgmt-card-btn--create-event .mgmt-card-btn-text {
+  text-align: center;
 }
 
 .mgmt-card-btn-arrow {
@@ -181,6 +191,13 @@
   box-sizing: border-box;
   object-fit: contain;
   flex-shrink: 0;
+}
+
+.mgmt-card-btn--create-event .mgmt-card-btn-arrow {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 @media (max-width: 1240px) {

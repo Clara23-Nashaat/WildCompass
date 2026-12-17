@@ -56,6 +56,14 @@ const permissionsList = [
 
 const accountMeta = [
   {
+    id: 'email',
+    label: 'Email',
+    value: 'alexadam@gmail.com',
+    icon: compassIcon,
+    iconWidth: 52,
+    iconHeight: 52,
+  },
+  {
     id: 'role',
     label: 'Role',
     labelWidth: 54,
@@ -130,6 +138,11 @@ function Profile({ onLogout, onCreateEvent, onAddMember, onTakeAttendance }) {
     setStatusMessage('Password updated successfully.');
     setCurrentPassword('');
     setNewPassword('');
+  };
+
+  const handleForgotPassword = () => {
+    setIsError(false);
+    setStatusMessage(`Current password hint: ${getStoredPassword()}`);
   };
 
   const handlePermissionClick = (permId) => {
@@ -253,15 +266,6 @@ function Profile({ onLogout, onCreateEvent, onAddMember, onTakeAttendance }) {
         </div>
 
         <div className="profile-card profile-card--right">
-          <div className="account-email-header">
-            <img
-              src={compassIcon}
-              alt="WildCompass"
-              className="account-compass-icon"
-            />
-            <span className="account-email-text">alexadam@gmail.com</span>
-          </div>
-
           <div className="account-meta-list">
             {accountMeta.map((item) => (
               <div key={item.id} className="account-meta-row">
@@ -274,8 +278,14 @@ function Profile({ onLogout, onCreateEvent, onAddMember, onTakeAttendance }) {
                   />
                 </div>
                 <div className="account-meta-texts">
-                  <span className="account-meta-label">{item.label}</span>
-                  <span className="account-meta-value">{item.value}</span>
+                  {item.id === 'email' ? (
+                    <span className="account-email-text">{item.value}</span>
+                  ) : (
+                    <>
+                      <span className="account-meta-label">{item.label}</span>
+                      <span className="account-meta-value">{item.value}</span>
+                    </>
+                  )}
                 </div>
               </div>
             ))}
@@ -345,6 +355,14 @@ function Profile({ onLogout, onCreateEvent, onAddMember, onTakeAttendance }) {
                 className="change-password-lock"
               />
               <span className="change-password-btn-text">Change Password</span>
+            </button>
+
+            <button
+              type="button"
+              className="forgot-password-link"
+              onClick={handleForgotPassword}
+            >
+              Forgot Password?
             </button>
 
             {statusMessage && (

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import './AlexAttendance.css';
 import excelIcon from '../assets/attendance-excel-icon.svg';
 import qrIcon from '../assets/attendance-qr-icon.svg';
@@ -68,9 +68,30 @@ function AlexAttendance() {
   const [selectedEvent, setSelectedEvent] = useState('');
   const [filterBy, setFilterBy] = useState('');
   const [selectedPerson, setSelectedPerson] = useState('');
+  const [checkedCards, setCheckedCards] = useState({});
   const [qrModalOpen, setQrModalOpen] = useState(false);
   const [qrInputValue, setQrInputValue] = useState('');
   const [actionNotice, setActionNotice] = useState('');
+
+  useEffect(() => {
+    if (!actionNotice) return;
+
+    const handleClearNotice = (e) => {
+      if (e.target.closest('.aa-confirm-btn')) return;
+      setActionNotice('');
+    };
+
+    document.addEventListener('pointerdown', handleClearNotice);
+    return () => document.removeEventListener('pointerdown', handleClearNotice);
+  }, [actionNotice]);
+
+  const handleToggleCard = (cardId) => {
+    setActionNotice('');
+    setCheckedCards((prev) => ({
+      ...prev,
+      [cardId]: !prev[cardId],
+    }));
+  };
 
   const peopleOptions = useMemo(() => {
     const uniqueNames = Array.from(new Set(records.map((item) => item.personName)));
@@ -198,6 +219,15 @@ function AlexAttendance() {
     setActionNotice(`Marked ${cleanName} as Present via QR Scanner.`);
   };
 
+  const handleConfirm = () => {
+    setCheckedCards({});
+    setSelectedEvent('');
+    setFilterBy('');
+    setSelectedPerson('');
+    setQrInputValue('');
+    setActionNotice('Attendance selection confirmed.');
+  };
+
   return (
     <section className="attendance-page">
       <div className="attendance-container">
@@ -247,7 +277,10 @@ function AlexAttendance() {
             <select
               aria-label="Select Event"
               value={selectedEvent}
-              onChange={(e) => setSelectedEvent(e.target.value)}
+              onChange={(e) => {
+                setActionNotice('');
+                setSelectedEvent(e.target.value);
+              }}
               className={`aa-select ${!selectedEvent ? 'is-placeholder' : ''}`}
             >
               <option value="" disabled>
@@ -277,7 +310,10 @@ function AlexAttendance() {
             <select
               aria-label="Filter by"
               value={filterBy}
-              onChange={(e) => setFilterBy(e.target.value)}
+              onChange={(e) => {
+                setActionNotice('');
+                setFilterBy(e.target.value);
+              }}
               className={`aa-select ${!filterBy ? 'is-placeholder' : ''}`}
             >
               <option value="" disabled>
@@ -312,7 +348,10 @@ function AlexAttendance() {
             <select
               aria-label="Select Person"
               value={selectedPerson}
-              onChange={(e) => setSelectedPerson(e.target.value)}
+              onChange={(e) => {
+                setActionNotice('');
+                setSelectedPerson(e.target.value);
+              }}
               className={`aa-select ${!selectedPerson ? 'is-placeholder' : ''}`}
             >
               <option value="" disabled>
@@ -343,6 +382,13 @@ function AlexAttendance() {
         <div className="aa-stats-grid">
           {statCards.map((card) => (
             <div key={card.id} className="aa-stat-card">
+              <input
+                type="checkbox"
+                aria-label={`Select ${card.label}`}
+                checked={Boolean(checkedCards[card.id])}
+                onChange={() => handleToggleCard(card.id)}
+                className="aa-stat-checkbox"
+              />
               <img
                 src={card.icon}
                 alt={card.label}
@@ -352,6 +398,16 @@ function AlexAttendance() {
               <span className="aa-stat-label">{card.label}</span>
             </div>
           ))}
+        </div>
+
+        <div className="aa-confirm-area">
+          <button
+            type="button"
+            className="aa-confirm-btn"
+            onClick={handleConfirm}
+          >
+            Confirm
+          </button>
         </div>
 
         {qrModalOpen && (
