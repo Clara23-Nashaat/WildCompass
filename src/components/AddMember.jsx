@@ -1,370 +1,677 @@
-import React, { useState } from 'react';
-import './AddMember.css';
-import phoneIcon from '../assets/member-phone-icon.svg';
-import locationIcon from '../assets/member-location-icon.svg';
-import calendarIcon from '../assets/event-calendar-icon.svg';
+import React, { useEffect, useMemo, useState } from 'react';
+import './AlexAttendance.css';
+import excelIcon from '../assets/attendance-excel-icon.svg';
+import qrIcon from '../assets/attendance-qr-icon.svg';
+import addDayIcon from '../assets/attendance-add-day.svg';
+import eventFilterIcon from '../assets/attendance-event-icon.svg';
+import filterByIcon from '../assets/attendance-filter-icon.svg';
+import personFilterIcon from '../assets/attendance-person-icon.svg';
 import chevronDownIcon from '../assets/event-chevron-down.svg';
+import presentIcon from '../assets/attendance-present-icon.svg';
+import lateIcon from '../assets/attendance-late-icon.svg';
+import tooLateIcon from '../assets/attendance-too-late-icon.svg';
+import absentIcon from '../assets/attendance-absent-icon.svg';
+import excusedIcon from '../assets/attendance-excused-icon.svg';
+import rateIcon from '../assets/attendance-rate-icon.svg';
+import fireTaskIcon from '../assets/task-fire-lighting.svg';
+import tentTaskIcon from '../assets/task-tent-setup.svg';
+import knotTaskIcon from '../assets/task-knot-tying.svg';
+import cookingTaskIcon from '../assets/task-cooking-duty.svg';
+import firstAidTaskIcon from '../assets/task-first-aid.svg';
 
-const PHONE_FIELDS = ['phoneNumber', 'motherPhone', 'fatherPhone'];
+const EVENTS_LIST = [
+  { id: 'all', label: 'All Events' },
+  { id: 'friday-troop', label: 'Friday Troop Meeting' },
+  { id: 'wadi-degla-camp', label: 'Wadi Degla Day Camp' },
+  { id: 'first-aid-workshop', label: 'First Aid Workshop' },
+];
 
-function AddMember() {
-  const [formData, setFormData] = useState({
-    firstName: '',
-    secondName: '',
-    phoneNumber: '',
-    dateOfBirth: '',
-    troop: '',
-    gender: '',
-    notes: '',
-    academicGrade: '',
-    yearJoined: '',
-    region: '',
-    hasNeckerchief: false,
-    motherPhone: '',
-    fatherPhone: '',
+const INITIAL_DAYS = [
+  { id: 'day-1', label: 'Day 1 _ Fri 25' },
+  { id: 'day-2', label: 'Day 2 _ Sat 26' },
+  { id: 'day-3', label: 'Day 3 _ Sun 27' },
+  { id: 'all-days-matrix', label: 'All Days Matrix', isMatrix: true },
+];
+
+const SCOUT_TASKS = [
+  { id: 'fire-lighting', label: 'Fire Lighting', icon: fireTaskIcon },
+  { id: 'tent-setup', label: 'Tent Setup', icon: tentTaskIcon },
+  { id: 'knot-tying', label: 'Knot Tying', icon: knotTaskIcon },
+  { id: 'cooking-duty', label: 'Cooking Duty', icon: cookingTaskIcon },
+  { id: 'first-aid', label: 'First Aid', icon: firstAidTaskIcon },
+];
+
+const INITIAL_RECORDS = [
+  {
+    id: 1,
+    dayId: 'day-1',
+    personName: 'Omar Hassan',
+    troop: 'Scouts',
+    eventId: 'friday-troop',
+    eventName: 'Friday Troop Meeting',
+    status: 'present',
+  },
+  {
+    id: 2,
+    dayId: 'day-1',
+    personName: 'Salma Mahmoud',
+    troop: 'Scouts',
+    eventId: 'friday-troop',
+    eventName: 'Friday Troop Meeting',
+    status: 'late',
+  },
+  {
+    id: 3,
+    dayId: 'day-2',
+    personName: 'Youssef Karim',
+    troop: 'Cubs',
+    eventId: 'wadi-degla-camp',
+    eventName: 'Wadi Degla Day Camp',
+    status: 'too-late',
+  },
+  {
+    id: 4,
+    dayId: 'day-2',
+    personName: 'Nour Adel',
+    troop: 'Venturers',
+    eventId: 'wadi-degla-camp',
+    eventName: 'Wadi Degla Day Camp',
+    status: 'absent',
+  },
+  {
+    id: 5,
+    dayId: 'day-3',
+    personName: 'Mostafa Tarek',
+    troop: 'Rovers',
+    eventId: 'first-aid-workshop',
+    eventName: 'First Aid Workshop',
+    status: 'excused',
+  },
+];
+
+function AlexAttendance() {
+  const [records, setRecords] = useState(INITIAL_RECORDS);
+  const [days, setDays] = useState(INITIAL_DAYS);
+  const [activeDayId, setActiveDayId] = useState('day-1');
+  const [tasksByDay, setTasksByDay] = useState({
+    'day-1': {},
+    'day-2': {},
+    'day-3': {},
   });
 
-  const [statusMessage, setStatusMessage] = useState({ type: '', text: '' });
+  const [selectedEvent, setSelectedEvent] = useState('');
+  const [filterBy, setFilterBy] = useState('');
+  const [selectedPerson, setSelectedPerson] = useState('');
+  const [checkedCards, setCheckedCards] = useState({});
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
+  const [qrModalOpen, setQrModalOpen] = useState(false);
+  const [qrInputValue, setQrInputValue] = useState('');
 
-    let nextValue = type === 'checkbox' ? checked : value;
+  const [addDayModalOpen, setAddDayModalOpen] = useState(false);
+  const [newDayTitle, setNewDayTitle] = useState('');
+  const [newDayDate, setNewDayDate] = useState('');
 
-    if (PHONE_FIELDS.includes(name)) {
-      nextValue = value.replace(/\D/g, '');
-    }
+  const [actionNotice, setActionNotice] = useState('');
 
-    setFormData((prev) => ({
+  const isMatrixView = activeDayId === 'all-days-matrix';
+
+  useEffect(() => {
+    if (!actionNotice) return;
+
+    const handleClearNotice = (e) => {
+      if (e.target.closest('.aa-confirm-btn')) return;
+      setActionNotice('');
+    };
+
+    document.addEventListener('pointerdown', handleClearNotice);
+    return () => document.removeEventListener('pointerdown', handleClearNotice);
+  }, [actionNotice]);
+
+  const handleToggleCard = (cardId) => {
+    setActionNotice('');
+    setCheckedCards((prev) => ({
       ...prev,
-      [name]: nextValue,
+      [cardId]: !prev[cardId],
     }));
-
-    if (statusMessage.text) {
-      setStatusMessage({ type: '', text: '' });
-    }
   };
 
-  const handleSubmit = (e) => {
+  const handleToggleTask = (taskId) => {
+    if (isMatrixView) return;
+    setActionNotice('');
+    setTasksByDay((prev) => {
+      const currentDayTasks = prev[activeDayId] || {};
+      return {
+        ...prev,
+        [activeDayId]: {
+          ...currentDayTasks,
+          [taskId]: !currentDayTasks[taskId],
+        },
+      };
+    });
+  };
+
+  const handleAddDaySubmit = (e) => {
     e.preventDefault();
+    const regularDaysCount = days.filter((d) => !d.isMatrix).length;
+    const nextNum = regularDaysCount + 1;
+    const cleanTitle = newDayTitle.trim() || `Day ${nextNum}`;
+    const label = newDayDate.trim() ? `${cleanTitle} _ ${newDayDate.trim()}` : cleanTitle;
+    const newDayId = `day-${Date.now()}`;
 
-    if (
-      !formData.firstName.trim() ||
-      !formData.secondName.trim() ||
-      !formData.dateOfBirth ||
-      !formData.troop
-    ) {
-      setStatusMessage({
-        type: 'error',
-        text: 'Please fill in all required fields (*).',
-      });
-      return;
-    }
-
-    const addedName = `${formData.firstName.trim()} ${formData.secondName.trim()}`;
-
-    setStatusMessage({
-      type: 'success',
-      text: `${addedName} has been added successfully!`,
+    setDays((prev) => {
+      const matrixTab = prev.find((d) => d.isMatrix);
+      const regularTabs = prev.filter((d) => !d.isMatrix);
+      const nextTabs = [...regularTabs, { id: newDayId, label }];
+      return matrixTab ? [...nextTabs, matrixTab] : nextTabs;
     });
 
-    setFormData({
-      firstName: '',
-      secondName: '',
-      phoneNumber: '',
-      dateOfBirth: '',
-      troop: '',
-      gender: '',
-      notes: '',
-      academicGrade: '',
-      yearJoined: '',
-      region: '',
-      hasNeckerchief: false,
-      motherPhone: '',
-      fatherPhone: '',
-    });
+    setTasksByDay((prev) => ({ ...prev, [newDayId]: {} }));
+    setActiveDayId(newDayId);
+    setNewDayTitle('');
+    setNewDayDate('');
+    setAddDayModalOpen(false);
+    setActionNotice(`Added ${label}.`);
   };
+
+  const peopleOptions = useMemo(() => {
+    return Array.from(new Set(records.map((item) => item.personName)));
+  }, [records]);
+
+  const filteredRecords = useMemo(() => {
+    return records.filter((item) => {
+      const matchesDay = isMatrixView || item.dayId === activeDayId;
+      const matchesEvent =
+        !selectedEvent || selectedEvent === 'all' || item.eventId === selectedEvent;
+      const matchesPerson = !selectedPerson || item.personName === selectedPerson;
+      const matchesFilter =
+        !filterBy ||
+        filterBy === 'all' ||
+        item.troop.toLowerCase() === filterBy.toLowerCase() ||
+        item.status === filterBy;
+      return matchesDay && matchesEvent && matchesPerson && matchesFilter;
+    });
+  }, [records, activeDayId, isMatrixView, selectedEvent, filterBy, selectedPerson]);
+
+  const stats = useMemo(() => {
+    const present = filteredRecords.filter((r) => r.status === 'present').length;
+    const late = filteredRecords.filter((r) => r.status === 'late').length;
+    const tooLate = filteredRecords.filter((r) => r.status === 'too-late').length;
+    const absent = filteredRecords.filter((r) => r.status === 'absent').length;
+    const excused = filteredRecords.filter((r) => r.status === 'excused').length;
+
+    const totalTracked = present + late + tooLate + absent + excused;
+    const attendedWeight = present + late * 0.75 + tooLate * 0.5;
+    const rate =
+      totalTracked > 0 ? Math.round((attendedWeight / totalTracked) * 100) : 0;
+
+    return { present, late, tooLate, absent, excused, rate };
+  }, [filteredRecords]);
+
+  const statCards = [
+    {
+      id: 'present',
+      label: 'Present',
+      value: `${stats.present}`,
+      icon: presentIcon,
+      iconClass: 'aa-stat-icon--present',
+    },
+    {
+      id: 'late',
+      label: 'Late',
+      value: `${stats.late}`,
+      icon: lateIcon,
+      iconClass: 'aa-stat-icon--late',
+    },
+    {
+      id: 'too-late',
+      label: 'Too Late',
+      value: `${stats.tooLate}`,
+      icon: tooLateIcon,
+      iconClass: 'aa-stat-icon--too-late',
+    },
+    {
+      id: 'absent',
+      label: 'Absent',
+      value: `${stats.absent}`,
+      icon: absentIcon,
+      iconClass: 'aa-stat-icon--absent',
+    },
+    {
+      id: 'excused',
+      label: 'Excused',
+      value: `${stats.excused}`,
+      icon: excusedIcon,
+      iconClass: 'aa-stat-icon--excused',
+    },
+    {
+      id: 'rate',
+      label: 'Rate',
+      value: `${stats.rate}%`,
+      icon: rateIcon,
+      iconClass: 'aa-stat-icon--rate',
+    },
+  ];
+
+  const matrixRows = useMemo(() => {
+    const regularDays = days.filter((d) => !d.isMatrix);
+    return regularDays.map((day) => {
+      const dayRecords = records.filter((r) => r.dayId === day.id);
+      const presentCount = dayRecords.filter((r) => r.status === 'present').length;
+      const completedTasks = SCOUT_TASKS.filter(
+        (task) => tasksByDay[day.id]?.[task.id]
+      ).length;
+      return {
+        id: day.id,
+        label: day.label,
+        total: dayRecords.length,
+        present: presentCount,
+        tasksCompleted: `${completedTasks}/${SCOUT_TASKS.length}`,
+      };
+    });
+  }, [days, records, tasksByDay]);
+
+  const handleExportExcel = () => {
+    const rows = [
+      ['Day', 'Member Name', 'Troop', 'Event', 'Status'],
+      ...filteredRecords.map((r) => [
+        r.dayId,
+        r.personName,
+        r.troop,
+        r.eventName,
+        r.status,
+      ]),
+    ];
+
+    const csvContent = rows
+      .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `alex-attendance-${activeDayId}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    setActionNotice('Attendance report exported to Excel (CSV).');
+  };
+
+  const handleQrSubmit = (e) => {
+    e.preventDefault();
+    const cleanName = qrInputValue.trim();
+    if (!cleanName) return;
+
+    const targetDayId = isMatrixView ? days[0]?.id || 'day-1' : activeDayId;
+    const activeEventObj =
+      EVENTS_LIST.find((ev) => ev.id === selectedEvent && ev.id !== 'all') ||
+      EVENTS_LIST[1];
+
+    const newEntry = {
+      id: Date.now(),
+      dayId: targetDayId,
+      personName: cleanName,
+      troop: 'Scouts',
+      eventId: activeEventObj.id,
+      eventName: activeEventObj.label,
+      status: 'present',
+    };
+
+    setRecords((prev) => [newEntry, ...prev]);
+    setQrInputValue('');
+    setQrModalOpen(false);
+    setActionNotice(`Marked ${cleanName} as Present via QR Scanner.`);
+  };
+
+  const handleConfirm = () => {
+    setCheckedCards({});
+    if (!isMatrixView) {
+      setTasksByDay((prev) => ({
+        ...prev,
+        [activeDayId]: {},
+      }));
+    }
+    setSelectedPerson('');
+    setQrInputValue('');
+    setActionNotice('Attendance & Scout Tasks cleared.');
+  };
+
+  const activeDayTasks = tasksByDay[activeDayId] || {};
 
   return (
-    <section className="add-member-page">
-      <div className="add-member-container">
-        <h1 className="am-page-title">Add Member</h1>
+    <section className="attendance-page">
+      <div className="attendance-container">
+        <h1 className="aa-title">Alex Attendance</h1>
 
-        <form className="am-form" onSubmit={handleSubmit} noValidate>
-          <div className="am-columns">
-            <div className="am-column am-column--left">
-              <div className="am-section am-section--basic">
-                <h2 className="am-section-title">BASIC INFORMATION</h2>
+        <div className="aa-actions-row">
+          <button
+            type="button"
+            className="aa-excel-btn"
+            onClick={handleExportExcel}
+          >
+            <img
+              src={excelIcon}
+              alt=""
+              aria-hidden="true"
+              className="aa-excel-icon"
+            />
+            <span className="aa-excel-text">Excel</span>
+          </button>
 
-                <div className="am-fields-list">
-                  <div className="am-input-box">
-                    <input
-                      type="text"
-                      name="firstName"
-                      placeholder="First Name*"
-                      value={formData.firstName}
-                      onChange={handleChange}
-                      className="am-input"
-                      required
-                    />
-                  </div>
+          <button
+            type="button"
+            className="aa-qr-btn"
+            onClick={() => {
+              setActionNotice('');
+              setQrModalOpen(true);
+            }}
+          >
+            <img
+              src={qrIcon}
+              alt=""
+              aria-hidden="true"
+              className="aa-qr-icon"
+            />
+            <span className="aa-qr-text">QR Scanner</span>
+          </button>
+        </div>
 
-                  <div className="am-input-box">
-                    <input
-                      type="text"
-                      name="secondName"
-                      placeholder="Second Name*"
-                      value={formData.secondName}
-                      onChange={handleChange}
-                      className="am-input"
-                      required
-                    />
-                  </div>
-
-                  <div className="am-input-box am-input-box--with-left-icon">
-                    <img
-                      src={phoneIcon}
-                      alt=""
-                      aria-hidden="true"
-                      className="am-left-icon am-phone-icon"
-                    />
-                    <input
-                      type="tel"
-                      inputMode="numeric"
-                      pattern="[0-9]*"
-                      name="phoneNumber"
-                      placeholder="Phone Number"
-                      value={formData.phoneNumber}
-                      onChange={handleChange}
-                      className="am-input"
-                    />
-                  </div>
-
-                  <div className="am-input-box am-input-box--date">
-                    <input
-                      type="date"
-                      name="dateOfBirth"
-                      value={formData.dateOfBirth}
-                      onChange={handleChange}
-                      aria-label="Date of Birth*"
-                      className={`am-input am-date-input ${
-                        !formData.dateOfBirth ? 'is-empty' : ''
-                      }`}
-                      required
-                    />
-                    {!formData.dateOfBirth && (
-                      <span className="am-date-placeholder">Date of Birth*</span>
-                    )}
-                    <img
-                      src={calendarIcon}
-                      alt=""
-                      aria-hidden="true"
-                      className="am-right-icon am-calendar-icon"
-                    />
-                  </div>
-
-                  <div className="am-input-box am-input-box--select">
-                    <select
-                      name="troop"
-                      value={formData.troop}
-                      onChange={handleChange}
-                      className={`am-select ${!formData.troop ? 'is-placeholder' : ''}`}
-                      required
-                    >
-                      <option value="" disabled>
-                        Troop*
-                      </option>
-                      <option value="cubs">Cubs</option>
-                      <option value="scouts">Scouts</option>
-                      <option value="venturers">Venturers</option>
-                      <option value="rovers">Rovers</option>
-                    </select>
-                    <img
-                      src={chevronDownIcon}
-                      alt=""
-                      aria-hidden="true"
-                      className="am-right-icon am-chevron-icon"
-                    />
-                  </div>
-
-                  <div className="am-input-box am-input-box--select">
-                    <select
-                      name="gender"
-                      value={formData.gender}
-                      onChange={handleChange}
-                      className={`am-select ${!formData.gender ? 'is-placeholder' : ''}`}
-                    >
-                      <option value="" disabled>
-                        Gender
-                      </option>
-                      <option value="male">Male</option>
-                      <option value="female">Female</option>
-                    </select>
-                    <img
-                      src={chevronDownIcon}
-                      alt=""
-                      aria-hidden="true"
-                      className="am-right-icon am-chevron-icon"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="am-section am-section--notes">
-                <h2 className="am-section-title">NOTES</h2>
-                <div className="am-input-box">
-                  <input
-                    type="text"
-                    name="notes"
-                    placeholder="Notes"
-                    value={formData.notes}
-                    onChange={handleChange}
-                    className="am-input"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="am-column am-column--right">
-              <div className="am-section am-section--scout">
-                <h2 className="am-section-title">SCOUT DETAILS</h2>
-
-                <div className="am-fields-list">
-                  <div className="am-input-box am-input-box--select">
-                    <select
-                      name="academicGrade"
-                      value={formData.academicGrade}
-                      onChange={handleChange}
-                      className={`am-select ${
-                        !formData.academicGrade ? 'is-placeholder' : ''
-                      }`}
-                    >
-                      <option value="" disabled>
-                        Academic Grade
-                      </option>
-                      <option value="primary">Primary</option>
-                      <option value="preparatory">Preparatory</option>
-                      <option value="secondary">Secondary</option>
-                      <option value="university">University</option>
-                      <option value="graduated">Graduated</option>
-                    </select>
-                    <img
-                      src={chevronDownIcon}
-                      alt=""
-                      aria-hidden="true"
-                      className="am-right-icon am-chevron-icon"
-                    />
-                  </div>
-
-                  <div className="am-input-box">
-                    <input
-                      type="text"
-                      name="yearJoined"
-                      placeholder="Year Joined"
-                      value={formData.yearJoined}
-                      onChange={handleChange}
-                      className="am-input"
-                    />
-                  </div>
-
-                  <div className="am-input-box am-input-box--with-left-icon">
-                    <img
-                      src={locationIcon}
-                      alt=""
-                      aria-hidden="true"
-                      className="am-left-icon am-location-icon"
-                    />
-                    <input
-                      type="text"
-                      name="region"
-                      placeholder="Region"
-                      value={formData.region}
-                      onChange={handleChange}
-                      className="am-input"
-                    />
-                  </div>
-
-                  <label className="am-checkbox-row">
-                    <input
-                      type="checkbox"
-                      name="hasNeckerchief"
-                      checked={formData.hasNeckerchief}
-                      onChange={handleChange}
-                      className="am-checkbox"
-                    />
-                    <span className="am-checkbox-label">Has Neckerchief</span>
-                  </label>
-                </div>
-              </div>
-
-              <div className="am-section am-section--contact">
-                <h2 className="am-section-title">CONTACT INFORMATION</h2>
-
-                <div className="am-fields-list">
-                  <div className="am-input-box am-input-box--with-left-icon">
-                    <img
-                      src={phoneIcon}
-                      alt=""
-                      aria-hidden="true"
-                      className="am-left-icon am-phone-icon"
-                    />
-                    <input
-                      type="tel"
-                      inputMode="numeric"
-                      pattern="[0-9]*"
-                      name="motherPhone"
-                      placeholder="Mother's Phone"
-                      value={formData.motherPhone}
-                      onChange={handleChange}
-                      className="am-input"
-                    />
-                  </div>
-
-                  <div className="am-input-box am-input-box--with-left-icon">
-                    <img
-                      src={phoneIcon}
-                      alt=""
-                      aria-hidden="true"
-                      className="am-left-icon am-phone-icon"
-                    />
-                    <input
-                      type="tel"
-                      inputMode="numeric"
-                      pattern="[0-9]*"
-                      name="fatherPhone"
-                      placeholder="Father's Phone"
-                      value={formData.fatherPhone}
-                      onChange={handleChange}
-                      className="am-input"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="am-submit-area">
-            <button type="submit" className="am-submit-btn">
-              Add Member
-            </button>
-
-            {statusMessage.text && (
-              <p
-                className={`am-status-msg ${
-                  statusMessage.type === 'success'
-                    ? 'am-status-msg--success'
-                    : 'am-status-msg--error'
-                }`}
-                role="status"
+        <div className="aa-days-row">
+          <div className="aa-days-bar" role="tablist" aria-label="Attendance Days">
+            {days.map((day) => (
+              <button
+                key={day.id}
+                type="button"
+                role="tab"
+                aria-selected={activeDayId === day.id}
+                className={`aa-day-tab ${activeDayId === day.id ? 'is-active' : ''}`}
+                onClick={() => {
+                  setActionNotice('');
+                  setActiveDayId(day.id);
+                }}
               >
-                {statusMessage.text}
-              </p>
-            )}
+                {day.label}
+              </button>
+            ))}
           </div>
-        </form>
-      </div>
-    </section>
-  );
-}
 
-export default AddMember;
+          <button
+            type="button"
+            className="aa-add-day-btn"
+            onClick={() => {
+              setActionNotice('');
+              setAddDayModalOpen(true);
+            }}
+          >
+            <img
+              src={addDayIcon}
+              alt=""
+              aria-hidden="true"
+              className="aa-add-day-icon"
+            />
+            <span>Add Day</span>
+          </button>
+        </div>
+
+        <div className="aa-filters-card">
+          <div className="aa-filter-box aa-filter-box--event">
+            <img
+              src={eventFilterIcon}
+              alt=""
+              aria-hidden="true"
+              className="aa-filter-icon aa-filter-icon--event"
+            />
+            <select
+              aria-label="Select Event"
+              value={selectedEvent}
+              onChange={(e) => {
+                setActionNotice('');
+                setSelectedEvent(e.target.value);
+              }}
+              className={`aa-select ${!selectedEvent ? 'is-placeholder' : ''}`}
+            >
+              <option value="" disabled>
+                Select Event
+              </option>
+              {EVENTS_LIST.map((ev) => (
+                <option key={ev.id} value={ev.id}>
+                  {ev.label}
+                </option>
+              ))}
+            </select>
+            <img
+              src={chevronDownIcon}
+              alt=""
+              aria-hidden="true"
+              className="aa-chevron-icon"
+            />
+          </div>
+
+          <div className="aa-filter-box aa-filter-box--filter">
+            <img
+              src={filterByIcon}
+              alt=""
+              aria-hidden="true"
+              className="aa-filter-icon aa-filter-icon--filter"
+            />
+            <select
+              aria-label="Filter by"
+              value={filterBy}
+              onChange={(e) => {
+                setActionNotice('');
+                setFilterBy(e.target.value);
+              }}
+              className={`aa-select ${!filterBy ? 'is-placeholder' : ''}`}
+            >
+              <option value="" disabled>
+                Filter by
+              </option>
+              <option value="all">All</option>
+              <option value="Cubs">Cubs</option>
+              <option value="Scouts">Scouts</option>
+              <option value="Venturers">Venturers</option>
+              <option value="Rovers">Rovers</option>
+              <option value="present">Present</option>
+              <option value="late">Late</option>
+              <option value="too-late">Too Late</option>
+              <option value="absent">Absent</option>
+              <option value="excused">Excused</option>
+            </select>
+            <img
+              src={chevronDownIcon}
+              alt=""
+              aria-hidden="true"
+              className="aa-chevron-icon"
+            />
+          </div>
+
+          <div className="aa-filter-box aa-filter-box--person">
+            <img
+              src={personFilterIcon}
+              alt=""
+              aria-hidden="true"
+              className="aa-filter-icon aa-filter-icon--person"
+            />
+            <select
+              aria-label="Select Person"
+              value={selectedPerson}
+              onChange={(e) => {
+                setActionNotice('');
+                setSelectedPerson(e.target.value);
+              }}
+              className={`aa-select ${!selectedPerson ? 'is-placeholder' : ''}`}
+            >
+              <option value="" disabled>
+                Select Person
+              </option>
+              <option value="">All People</option>
+              {peopleOptions.map((person) => (
+                <option key={person} value={person}>
+                  {person}
+                </option>
+              ))}
+            </select>
+            <img
+              src={chevronDownIcon}
+              alt=""
+              aria-hidden="true"
+              className="aa-chevron-icon"
+            />
+          </div>
+        </div>
+
+        {actionNotice && (
+          <p className="aa-notice" role="status">
+            {actionNotice}
+          </p>
+        )}
+
+        <div className="aa-stats-grid">
+          {statCards.map((card) => (
+            <div key={card.id} className="aa-stat-card">
+              <input
+                type="checkbox"
+                aria-label={`Select ${card.label}`}
+                checked={Boolean(checkedCards[card.id])}
+                onChange={() => handleToggleCard(card.id)}
+                className="aa-stat-checkbox"
+              />
+              <img
+                src={card.icon}
+                alt={card.label}
+                className={`aa-stat-icon ${card.iconClass}`}
+              />
+              <span className="aa-stat-value">{card.value}</span>
+              <span className="aa-stat-label">{card.label}</span>
+            </div>
+          ))}
+        </div>
+
+        {isMatrixView ? (
+          <section className="aa-tasks-section" aria-label="All Days Matrix">
+            <h2 className="aa-tasks-title">All Days Matrix</h2>
+            <div className="aa-tasks-list">
+              {matrixRows.map((row) => (
+                <div key={row.id} className="aa-task-row">
+                  <span className="aa-task-label">{row.label}</span>
+                  <span className="aa-task-label">
+                    Present: {row.present}/{row.total}
+                  </span>
+                  <span className="aa-task-label">Tasks: {row.tasksCompleted}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <section className="aa-tasks-section" aria-label="Scout Tasks">
+            <h2 className="aa-tasks-title">Scout Tasks</h2>
+            <div className="aa-tasks-list">
+              {SCOUT_TASKS.map((task) => (
+                <label key={task.id} className="aa-task-row">
+                  <input
+                    type="checkbox"
+                    className="aa-task-checkbox"
+                    checked={Boolean(activeDayTasks[task.id])}
+                    onChange={() => handleToggleTask(task.id)}
+                  />
+                  <img
+                    src={task.icon}
+                    alt=""
+                    aria-hidden="true"
+                    className="aa-task-icon"
+                  />
+                  <span className="aa-task-label">{task.label}</span>
+                </label>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div className="aa-confirm-area">
+          <button
+            type="button"
+            className="aa-confirm-btn"
+            onClick={handleConfirm}
+          >
+            Confirm
+          </button>
+        </div>
+
+        {addDayModalOpen && (
+          <div
+            className="aa-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="aa-add-day-title"
+            onClick={() => setAddDayModalOpen(false)}
+          >
+            <div
+              className="aa-modal-card"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h2 id="aa-add-day-title" className="aa-modal-title">
+                Add Day
+              </h2>
+              <p className="aa-modal-desc">
+                Enter day label and optional date to add a new attendance tab:
+              </p>
+              <form onSubmit={handleAddDaySubmit} className="aa-modal-form">
+                <input
+                  type="text"
+                  value={newDayTitle}
+                  onChange={(e) => setNewDayTitle(e.target.value)}
+                  placeholder="e.g. Day 4"
+                  className="aa-modal-input"
+                  autoFocus
+                />
+                <input
+                  type="text"
+                  value={newDayDate}
+                  onChange={(e) => setNewDayDate(e.target.value)}
+                  placeholder="e.g. Mon 28"
+                  className="aa-modal-input"
+                />
+                <div className="aa-modal-actions">
+                  <button
+                    type="button"
+                    className="aa-modal-cancel"
+                    onClick={() => setAddDayModalOpen(false)}
+                  >
+                    Cancel
+                  </button>
+                  <button type="submit" className="aa-modal-confirm">
+                    Add
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
+        {qrModalOpen && (
+          <div
+            className="aa-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="aa-qr-title"
+            onClick={() => setQrModalOpen(false)}
+          >
+            <div
+              className="aa-modal-card"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h2 id="aa-qr-title" className="aa-modal-title">
+                QR Scanner
+              </h2>
+              <p className="aa-modal-desc">
+                Scan a scout QR code or enter member name to mark attendance:
+              </p>
+              <form onSubmit={handleQrSubmit} className="aa-modal-form">
+                <input
+                  type="text"
+                  value={qrInputValue}
+                  onChange={(e) => setQrInputValue(e.target.value)}
+                  placeholder="Scout name or QR code..."
+                  class

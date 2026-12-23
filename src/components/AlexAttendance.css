@@ -5,11 +5,12 @@
   padding: 24px 32px 44px;
   box-sizing: border-box;
   font-family: 'Inter', sans-serif;
+  overflow-x: clip;
 }
 
 .attendance-container {
   width: 100%;
-  max-width: 1160px;
+  max-width: 1240px;
   margin: 0 auto;
   box-sizing: border-box;
 }
@@ -27,7 +28,7 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .aa-excel-btn {
@@ -107,6 +108,86 @@
   white-space: nowrap;
 }
 
+/* Days Bar + Add Day */
+.aa-days-row {
+  width: 1061px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.aa-days-bar {
+  width: 885px;
+  max-width: 100%;
+  min-height: 37px;
+  background-color: #FFFFFF;
+  border: 1px solid #000000;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+  padding: 4px 10px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow-x: auto;
+}
+
+.aa-day-tab {
+  position: relative;
+  height: 27px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 100%;
+  color: #000000;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aa-day-tab.is-active {
+  min-width: 215px;
+  background-color: #076C13;
+  color: #FFFFFF;
+}
+
+.aa-add-day-btn {
+  width: 143px;
+  height: 37px;
+  background-color: #FFFFFF;
+  border: 1px solid #000000;
+  border-radius: 10px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 100%;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.aa-add-day-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
 .aa-filters-card {
   width: 1020px;
   max-width: 100%;
@@ -120,7 +201,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 }
 
 .aa-filter-box {
@@ -213,35 +294,23 @@
   object-fit: contain;
 }
 
-.aa-notice {
-  margin: -14px 0 18px 0;
-  padding: 9px 14px;
-  border-radius: 8px;
-  background-color: #E7F7EC;
-  border: 1px solid #3A9E53;
-  color: #1F6E35;
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  font-size: 15px;
-  max-width: 1020px;
-  box-sizing: border-box;
-}
-
+/* Stats Single Horizontal Row - Fits inside viewport */
 .aa-stats-grid {
-  width: 1020px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 1220px;
   display: grid;
-  grid-template-columns: repeat(3, 320px);
-  justify-content: space-between;
-  row-gap: 22px;
-  column-gap: 16px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 10px 20px;
+  box-sizing: border-box;
+  overflow-x: visible;
 }
 
 .aa-stat-card {
   position: relative;
-  width: 320px;
-  max-width: 100%;
-  height: 168px;
+  min-width: 0;
+  width: 100%;
+  height: 179px;
   background-color: #FFFFFF;
   border-radius: 10px;
   box-shadow: 0px 4px 16px 4px rgba(0, 0, 0, 0.25);
@@ -251,16 +320,17 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  padding: 10px 6px;
 }
 
 .aa-stat-checkbox {
   position: absolute;
-  top: -12px;
-  right: -12px;
+  top: -10px;
+  right: -10px;
   appearance: none;
   -webkit-appearance: none;
-  width: 36px;
-  height: 33px;
+  width: 28px;
+  height: 28px;
   margin: 0;
   background-color: #FFFFFF;
   border: 1px solid #CCCCCC;
@@ -272,8 +342,8 @@
 
 .aa-stat-checkbox::before {
   content: '';
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   transform: scale(0);
   transition: transform 0.1s ease-in-out;
   background-color: #3A9E53;
@@ -289,8 +359,8 @@
 }
 
 .aa-stat-icon--present {
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 31px;
 }
 
 .aa-stat-icon--late {
@@ -321,7 +391,7 @@
 .aa-stat-value {
   font-family: 'Inter', sans-serif;
   font-weight: 800;
-  font-size: 36px;
+  font-size: 30px;
   line-height: 100%;
   color: #000000;
 }
@@ -329,17 +399,114 @@
 .aa-stat-label {
   font-family: 'Inter', sans-serif;
   font-weight: 500;
-  font-size: 22px;
+  font-size: 25px;
   line-height: 100%;
   color: rgba(0, 0, 0, 0.8);
 }
 
+/* Scout Tasks */
+.aa-tasks-section {
+  width: 1061px;
+  max-width: 100%;
+  margin-top: 22px;
+}
+
+.aa-tasks-title {
+  margin: 0 0 18px 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 35px;
+  line-height: 100%;
+  color: #000000;
+}
+
+.aa-tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.aa-task-row {
+  width: 1061px;
+  max-width: 100%;
+  height: 48px;
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0px 4px 16px 4px rgba(0, 0, 0, 0.25);
+  padding: 0 20px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+}
+
+.aa-task-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 26px;
+  height: 27px;
+  margin: 0;
+  background-color: #FFFFFF;
+  border: 1px solid #CCCCCC;
+  border-radius: 3px;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+}
+
+.aa-task-checkbox::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  transform: scale(0);
+  transition: transform 0.1s ease-in-out;
+  background-color: #076C13;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.aa-task-checkbox:checked::before {
+  transform: scale(1);
+}
+
+.aa-task-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.aa-task-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 100%;
+  color: #000000;
+}
+
+/* Confirm Row + Left Notice */
 .aa-confirm-area {
-  width: 1020px;
+  width: 1061px;
   max-width: 100%;
   margin-top: 28px;
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.aa-notice {
+  margin: 0;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background-color: #E7F7EC;
+  border: 1px solid #3A9E53;
+  color: #1F6E35;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  box-sizing: border-box;
 }
 
 .aa-confirm-btn {
@@ -358,6 +525,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
@@ -448,14 +616,22 @@
   color: #FFFFFF;
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1120px) {
   .aa-stats-grid {
-    grid-template-columns: repeat(2, minmax(240px, 1fr));
-    justify-content: stretch;
+    gap: 8px;
+    padding: 14px 6px 16px;
   }
 
   .aa-stat-card {
-    width: 100%;
+    height: 152px;
+  }
+
+  .aa-stat-value {
+    font-size: 24px;
+  }
+
+  .aa-stat-label {
+    font-size: 18px;
   }
 }
 
@@ -522,10 +698,30 @@
     font-size: 15px;
   }
 
+  .aa-day-tab {
+    font-size: 16px;
+  }
+
+  .aa-day-tab.is-active {
+    min-width: auto;
+  }
+
+  .aa-add-day-btn {
+    font-size: 16px;
+  }
+
+  .aa-tasks-title {
+    font-size: 26px;
+  }
+
+  .aa-task-label {
+    font-size: 18px;
+  }
+
   .aa-filters-card {
     padding: 12px;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
 
   .aa-filter-box--event,
@@ -562,25 +758,45 @@
   }
 
   .aa-stats-grid {
-    grid-template-columns: 1fr;
-    row-gap: 14px;
+    gap: 6px;
+    padding: 12px 4px 14px;
   }
 
   .aa-stat-card {
-    height: 140px;
-    gap: 6px;
+    height: 118px;
+    gap: 4px;
+    border-radius: 8px;
+  }
+
+  .aa-stat-checkbox {
+    top: -6px;
+    right: -6px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .aa-stat-icon--present,
+  .aa-stat-icon--late,
+  .aa-stat-icon--too-late,
+  .aa-stat-icon--absent,
+  .aa-stat-icon--excused,
+  .aa-stat-icon--rate {
+    width: 22px;
+    height: 22px;
   }
 
   .aa-stat-value {
-    font-size: 30px;
+    font-size: 18px;
   }
 
   .aa-stat-label {
-    font-size: 18px;
+    font-size: 12px;
   }
 
   .aa-confirm-area {
     margin-top: 20px;
+    flex-direction: column-reverse;
+    align-items: stretch;
   }
 
   .aa-confirm-btn {

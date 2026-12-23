@@ -1,0 +1,95 @@
+.academy-card {
+  width: 100%;
+  max-width: 670px;
+  min-height: 236px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.08);
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.academy-card .card-title {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #000000;
+}
+
+.academy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.academy-item {
+  display: grid;
+  grid-template-columns: minmax(115px, 165px) minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 12px;
+}
+
+.academy-name {
+  font-size: clamp(17px, 1.7vw, 24px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.academy-bar-bg {
+  width: 100%;
+  height: 17px;
+  background-color: #d9d9d9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.academy-bar-fill {
+  height: 100%;
+  background-color: #3a9e53;
+  border-radius: 10px;
+  transition: width 0.25s ease;
+}
+
+.academy-percent {
+  font-size: clamp(17px, 1.7vw, 24px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #3a9e53;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.academy-continue-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #076c13;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(18px, 1.8vw, 25px);
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+}
+
+.academy-continue-btn:hover {
+  text-decoration: underline;
+}
+
+.academy-arrow-icon {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}

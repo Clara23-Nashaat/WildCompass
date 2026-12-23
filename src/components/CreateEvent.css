@@ -3,10 +3,65 @@
   min-height: calc(100vh - 80px);
   background-color: #FFFFFF;
   font-family: 'Inter', sans-serif;
-  padding: 28px 32px 60px;
+  padding: 0 32px 60px;
   box-sizing: border-box;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Figma Hero Banner */
+.ce-hero-banner {
+  position: relative;
+  width: 100vw;
+  max-width: 1440px;
+  height: 390px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+.ce-hero-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.ce-hero-banner-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 26px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.18) 52%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.ce-hero-banner-title {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #4A2C1A;
+}
+
+.ce-hero-banner-subtitle {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: clamp(19px, 2.4vw, 35px);
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #4A2C1A;
 }
 
 .create-event-container {
@@ -317,7 +372,16 @@
 
 @media (max-width: 640px) {
   .create-event-page {
-    padding: 20px 14px 48px;
+    padding: 0 14px 48px;
+  }
+
+  .ce-hero-banner {
+    height: 240px;
+    margin-bottom: 24px;
+  }
+
+  .ce-hero-banner-overlay {
+    padding: 20px;
   }
 
   .create-event-title {

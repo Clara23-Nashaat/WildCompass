@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './CreateEvent.css';
+import eventBanner from '../assets/create-event-banner.png';
 import calendarIcon from '../assets/event-calendar-icon.svg';
 import attendanceIcon from '../assets/event-attendance-icon.svg';
 import chevronDownIcon from '../assets/event-chevron-down.svg';
@@ -87,9 +88,19 @@ function CreateEvent({ onEventCreated }) {
 
   return (
     <section className="create-event-page">
-      <div className="create-event-container">
-        <h1 className="create-event-title">Create Event</h1>
+      <header className="ce-hero-banner">
+        <img
+          src={eventBanner}
+          alt="Create Event"
+          className="ce-hero-banner-img"
+        />
+        <div className="ce-hero-banner-overlay">
+          <h1 className="ce-hero-banner-title">Create Event</h1>
+          <p className="ce-hero-banner-subtitle">Plan your next adventure together</p>
+        </div>
+      </header>
 
+      <div className="create-event-container">
         <form className="create-event-form" onSubmit={handleSubmit}>
           <div className="create-event-col-left">
             <div className="ce-field">

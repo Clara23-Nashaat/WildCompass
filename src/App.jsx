@@ -10,8 +10,8 @@ import VerifyEmail from "./VerifyEmail";
 
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
-import StatsRow from "./components/StatsRow";
-import ActivitySection from "./components/ActivitySection";
+import Weather from "./components/Weather";
+import CompassAcademyCard from "./components/CompassAcademyCard";
 import GearReadiness from "./components/GearReadiness";
 import Notifications from "./components/Notifications";
 import Profile from "./components/Profile";
@@ -854,8 +854,15 @@ function App() {
         <>
           <HeroSection />
           <main className="dashboard-content">
-            <StatsRow />
-            <ActivitySection />
+            <div className="dashboard-middle-grid">
+              <Weather location="Fayoum" />
+              <CompassAcademyCard
+                onContinue={() => {
+                  setActivePage("academy");
+                  setAcademyScreen("fire-builder");
+                }}
+              />
+            </div>
             <GearReadiness />
           </main>
         </>

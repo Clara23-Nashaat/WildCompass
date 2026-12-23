@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './Profile.css';
 import permEventIcon from '../assets/perm-event.svg';
 import permMembersIcon from '../assets/perm-members.svg';
@@ -10,13 +10,14 @@ import calendarIcon from '../assets/profile-calendar.svg';
 import eyeOffIcon from '../assets/eye-off.svg';
 import lockWhiteIcon from '../assets/lock-white.svg';
 import logoutIcon from '../assets/logout-icon.svg';
+import profileEditIcon from '../assets/profile-edit-icon.svg';
 import {
   getStoredPassword,
   setStoredPassword,
   validatePassword,
 } from '../utils/passwordStore';
 
-const profileDetails = {
+const INITIAL_PROFILE_DETAILS = {
   fullName: 'Alex Adam',
   phone: '+20 100 123 4567',
   gender: 'Male',
@@ -96,12 +97,41 @@ const accountMeta = [
 ];
 
 function Profile({ onLogout, onCreateEvent, onAddMember, onTakeAttendance }) {
+  const [profileDetails, setProfileDetails] = useState(INITIAL_PROFILE_DETAILS);
+  const [isEditingProfile, setIsEditingProfile] = useState(false);
+  const [profileSaveNotice, setProfileSaveNotice] = useState('');
+
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [showCurrent, setShowCurrent] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
   const [isError, setIsError] = useState(false);
+
+  useEffect(() => {
+    if (!profileSaveNotice) return;
+
+    const handleClearNotice = (e) => {
+      if (e.target.closest('.profile-confirm-btn')) return;
+      setProfileSaveNotice('');
+    };
+
+    document.addEventListener('pointerdown', handleClearNotice);
+    return () => document.removeEventListener('pointerdown', handleClearNotice);
+  }, [profileSaveNotice]);
+
+  const handleProfileFieldChange = (field) => (e) => {
+    setProfileSaveNotice('');
+    setProfileDetails((prev) => ({
+      ...prev,
+      [field]: e.target.value,
+    }));
+  };
+
+  const handleConfirmProfile = () => {
+    setIsEditingProfile(false);
+    setProfileSaveNotice('Saved successfully!');
+  };
 
   const handlePasswordSubmit = (e) => {
     e.preventDefault();
@@ -159,48 +189,136 @@ function Profile({ onLogout, onCreateEvent, onAddMember, onTakeAttendance }) {
     <section className="profile-page">
       <div className="profile-grid">
         <div className="profile-card profile-card--left">
-          <h1 className="profile-section-title">Profile Details</h1>
+          <div className="profile-card-header">
+            <h1 className="profile-section-title">Profile Details</h1>
+            <button
+              type="button"
+              className="profile-edit-btn"
+              onClick={() => {
+                setProfileSaveNotice('');
+                setIsEditingProfile(true);
+              }}
+              aria-label="Edit profile details"
+              aria-pressed={isEditingProfile}
+            >
+              <img
+                src={profileEditIcon}
+                alt=""
+                aria-hidden="true"
+                width={43}
+                height={43}
+                className="profile-edit-icon"
+              />
+            </button>
+          </div>
 
           <div className="profile-fields-row">
             <div className="profile-field-group">
-              <span className="profile-label">Full Name</span>
-              <div className="profile-input profile-input--sm">
-                {profileDetails.fullName}
-              </div>
+              <label htmlFor="profile-full-name" className="profile-label">
+                Full Name
+              </label>
+              <input
+                id="profile-full-name"
+                type="text"
+                value={profileDetails.fullName}
+                onChange={handleProfileFieldChange('fullName')}
+                readOnly={!isEditingProfile}
+                className={`profile-input profile-input--sm ${
+                  isEditingProfile ? 'is-editable' : ''
+                }`}
+              />
             </div>
 
             <div className="profile-field-group">
-              <span className="profile-label">Phone</span>
-              <div className="profile-input profile-input--sm">
-                {profileDetails.phone}
-              </div>
+              <label htmlFor="profile-phone" className="profile-label">
+                Phone
+              </label>
+              <input
+                id="profile-phone"
+                type="text"
+                value={profileDetails.phone}
+                onChange={handleProfileFieldChange('phone')}
+                readOnly={!isEditingProfile}
+                className={`profile-input profile-input--sm ${
+                  isEditingProfile ? 'is-editable' : ''
+                }`}
+              />
             </div>
           </div>
 
           <div className="profile-fields-row">
             <div className="profile-field-group">
-              <span className="profile-label">Gender</span>
-              <div className="profile-input profile-input--sm">
-                {profileDetails.gender}
-              </div>
+              <label htmlFor="profile-gender" className="profile-label">
+                Gender
+              </label>
+              <input
+                id="profile-gender"
+                type="text"
+                value={profileDetails.gender}
+                onChange={handleProfileFieldChange('gender')}
+                readOnly={!isEditingProfile}
+                className={`profile-input profile-input--sm ${
+                  isEditingProfile ? 'is-editable' : ''
+                }`}
+              />
             </div>
 
             <div className="profile-field-group">
-              <span className="profile-label">City</span>
-              <div className="profile-input profile-input--sm">
-                {profileDetails.city}
-              </div>
+              <label htmlFor="profile-city" className="profile-label">
+                City
+              </label>
+              <input
+                id="profile-city"
+                type="text"
+                value={profileDetails.city}
+                onChange={handleProfileFieldChange('city')}
+                readOnly={!isEditingProfile}
+                className={`profile-input profile-input--sm ${
+                  isEditingProfile ? 'is-editable' : ''
+                }`}
+              />
             </div>
           </div>
 
           <div className="profile-fields-row profile-fields-row--single">
             <div className="profile-field-group">
-              <span className="profile-label">Date Of Birth</span>
-              <div className="profile-input profile-input--dob">
-                {profileDetails.dateOfBirth}
-              </div>
+              <label htmlFor="profile-dob" className="profile-label">
+                Date Of Birth
+              </label>
+              <input
+                id="profile-dob"
+                type="text"
+                value={profileDetails.dateOfBirth}
+                onChange={handleProfileFieldChange('dateOfBirth')}
+                readOnly={!isEditingProfile}
+                className={`profile-input profile-input--dob ${
+                  isEditingProfile ? 'is-editable' : ''
+                }`}
+              />
             </div>
           </div>
+
+          {(isEditingProfile || profileSaveNotice) && (
+            <div className="profile-confirm-row">
+              {profileSaveNotice ? (
+                <p className="profile-save-notice" role="status">
+                  {profileSaveNotice}
+                </p>
+              ) : (
+                <span />
+              )}
+
+              {isEditingProfile && (
+                <button
+                  type="button"
+                  className="profile-confirm-btn"
+                  onClick={handleConfirmProfile}
+                >
+                  Confirm
+                </button>
+              )}
+            </div>
+          )}
 
           <div className="profile-permissions">
             <h2 className="profile-section-title profile-permissions-title">
