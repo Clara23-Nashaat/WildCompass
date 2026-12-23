@@ -30,6 +30,7 @@ import CartDrawer from "./components/CartDrawer";
 import BudgetPlanner from "./components/BudgetPlanner";
 import TripBagResult from "./components/TripBagResult";
 import SiteInspection from "./components/SiteInspection";
+import Checkout from "./components/checkout";
 
 const initialProducts = [
   {
@@ -710,7 +711,7 @@ function App() {
         <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
           <AlexAttendance onBack={() => setActivePage(previousPage)} />
         </div>
-) : activePage === "academy" ? (
+      ) : activePage === "academy" ? (
         academyScreen === "fire-builder" ? (
           <FireBuilder
             onBackToAcademy={() => setAcademyScreen("academy")}
@@ -762,6 +763,7 @@ function App() {
             </div>
             <SiteInspection
               lang={lang}
+              onBackHome={() => setActivePage("home")}
               onNext={(photoData) => {
                 console.log("Uploaded site photo:", photoData);
               }}
@@ -786,6 +788,7 @@ function App() {
       ) : activePage === "inspection" ? (
         <SiteInspection
           lang={lang}
+          onBackHome={() => setActivePage("home")}
           onNext={(photoData) => {
             console.log("Uploaded site photo:", photoData);
           }}
@@ -794,6 +797,7 @@ function App() {
         plannerStep === "inspection" ? (
           <SiteInspection
             lang={lang}
+            onBackHome={() => setActivePage("home")}
             onNext={(photoData) => {
               console.log("Uploaded site photo:", photoData);
             }}
@@ -819,6 +823,26 @@ function App() {
             }}
           />
         )
+      ) : activePage === "checkout" ? (
+        <Checkout
+          lang={lang}
+          subtotal={totalAmount}
+          onBack={() => {
+            setActivePage("shop");
+            setIsCartOpen(true);
+          }}
+          onCompleteOrder={() => {
+            setCartItems([]);
+            setToastType("success");
+            setToastMessage(
+              lang === "ar"
+                ? "تم تأكيد طلبك بنجاح!"
+                : "Order placed successfully!"
+            );
+            setTimeout(() => setToastMessage(""), 2500);
+            setActivePage("home");
+          }}
+        />
       ) : activePage === "shop" ? (
         <Products
           sectionRef={productsSectionRef}
@@ -1057,6 +1081,10 @@ function App() {
         onAddItem={handleAddToCart}
         onRemoveItem={handleRemoveFromCart}
         onRemoveAllItem={handleRemoveAllOfItem}
+        onCheckout={() => {
+          setIsCartOpen(false);
+          setActivePage("checkout");
+        }}
       />
 
       {toastMessage && (
