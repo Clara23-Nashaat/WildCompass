@@ -6,7 +6,8 @@ function CartDrawer({
   onAddItem,
   onRemoveItem,
   onRemoveAllItem,
-  budget = null
+  budget = null,
+  onCheckout
 }) {
   if (!isOpen) return null;
 
@@ -137,15 +138,15 @@ function CartDrawer({
                       </button>
 
                       {/* Remove Entire Item */}
-                     <button
-  type="button"
-  className="qty-btn remove-item-btn"
-  onClick={() => onRemoveAllItem(key)}
-  aria-label={`Remove all ${item.name}`}
-  title="Remove item"
->
-  &#215;
-</button>
+                      <button
+                        type="button"
+                        className="qty-btn remove-item-btn"
+                        onClick={() => onRemoveAllItem(key)}
+                        aria-label={`Remove all ${item.name}`}
+                        title="Remove item"
+                      >
+                        &#215;
+                      </button>
 
                     </div>
                   </div>
@@ -227,11 +228,11 @@ function CartDrawer({
               <button
                 type="button"
                 className="bag-primary-btn"
-                onClick={() =>
-                  alert(
-                    `Checkout ready! Total: ${totalAmount} LE (${items.length} items)`
-                  )
-                }
+                onClick={() => {
+                  if (onCheckout) {
+                    onCheckout();
+                  }
+                }}
               >
                 Checkout
               </button>

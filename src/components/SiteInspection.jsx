@@ -1,10 +1,11 @@
 import { useState, useRef } from "react";
 import "./SiteInspection.css";
 
-function SiteInspection({ lang = "en", onNext }) {
+function SiteInspection({ lang = "en", onNext, onBackHome }) {
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [isDragging, setIsDragging] = useState(false);
+  const [showResult, setShowResult] = useState(false);
   const fileInputRef = useRef(null);
 
   const handleFileSelect = (file) => {
@@ -32,10 +33,57 @@ function SiteInspection({ lang = "en", onNext }) {
 
   const handleNextClick = () => {
     if (!selectedFile) return;
+    setShowResult(true);
     if (onNext) {
       onNext({ file: selectedFile, previewUrl });
     }
   };
+
+  if (showResult) {
+    return (
+      <section className="wcf-inspection-page">
+        <div className="desert-result-screen">
+          <h2 className="desert-result-title">
+            {lang === "ar"
+              ? "عدة الصحراء الخاصة بك جاهزة!"
+              : "Your Desert Kit is Ready!"}
+          </h2>
+          <p className="desert-result-subtitle">
+            {lang === "ar"
+              ? "قمنا بتحليل صورتك وتجهيز 7 أساسيات لمغامرتك القادمة."
+              : "We analyzed your photo and packed 7 essentials for your next adventure."}
+          </p>
+
+          <div className="desert-result-image-wrap">
+            <img
+              src="/images/desert-kit.png"
+              alt="Desert Kit Setup"
+              className="desert-result-image"
+            />
+          </div>
+
+          <p className="desert-result-caption">
+            {lang === "ar"
+              ? "كل شيء جاهز ومُعد للانطلاق تماماً كما سيبدو في الصحراء."
+              : "Everything is set up and ready to go _ just like it would look in the desert."}
+          </p>
+
+          <div className="desert-result-actions">
+            <button
+              type="button"
+              className="desert-back-btn"
+              onClick={() => {
+                setShowResult(false);
+                if (onBackHome) onBackHome();
+              }}
+            >
+              {lang === "ar" ? "العودة للرئيسية" : "Back to Home"}
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="wcf-inspection-page">
